@@ -8,6 +8,7 @@ import { escapeHtml, formatDate, timeTag } from './lib/html.js';
 import { renderPage } from './lib/layout.js';
 import { renderActivePrograms, renderReferrals, validateReferrals } from './lib/referrals.js';
 import { resolveRoutes } from './lib/routes.js';
+import { resolveSiteVerification } from './lib/verification.js';
 import { calculator, comparison, guideList, historyChart, historyTable, payoutsTable, rateCard } from './lib/widgets.js';
 
 const DEFAULT_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -50,8 +51,12 @@ export function build({
   now = new Date(),
   historyPath = join(root, 'data', 'bcv-history.json'),
   referralsPath = join(root, 'config', 'referrals.json'),
+  sitePath = join(root, 'config', 'site.json'),
+  env = process.env,
 } = {}) {
-  const site = readJson(join(root, 'config', 'site.json'));
+  const site = readJson(sitePath);
+  // Validated before anything is written, so an invalid value builds nothing.
+  const googleSiteVerification = resolveSiteVerification(site.googleSiteVerification, env.GOOGLE_SITE_VERIFICATION);
   const base_url = normalizeBaseUrl(baseUrl || process.env.BASE_URL || site.baseUrl);
   const base = new URL(base_url).pathname;
   const history = normalizeHistory(existsSync(historyPath) ? readJson(historyPath) : null);
@@ -86,7 +91,10 @@ export function build({
   for (const meta of pagesMeta) {
     const file = join(root, 'content', 'pages', meta.file);
     const body = fillTokens(readFileSync(file, 'utf8'), tokens, meta.file);
-    const html = renderPage({ site, baseUrl: base_url, base, page: meta, body, scripts: meta.scripts || [] });
+    const html = renderPage({
+      site, baseUrl: base_url, base, page: meta, body, scripts: meta.scripts || [],
+      googleSiteVerification: meta.path === '' ? googleSiteVerification : '',
+    });
     const outFile = meta.path.endsWith('.html') ? meta.path : meta.path + 'index.html';
     writeOut(outDir, outFile, html);
     pages.push({ path: meta.path, file: outFile, noindex: Boolean(meta.noindex), lastmod: meta.dynamic ? rateLastmod : site.contentDate });

@@ -14,7 +14,14 @@ if (outIdx >= 0) {
     process.exit(1);
   }
 }
-const result = build({ outDir });
+let result;
+try {
+  result = build({ outDir });
+} catch (err) {
+  if (err?.name !== 'SiteConfigError') throw err;
+  process.stderr.write(`error: ${err.message}\n`);
+  process.exit(1);
+}
 
 console.log(`built ${result.pages.length} pages for ${result.baseUrl}`);
 console.log(result.latest

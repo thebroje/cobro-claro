@@ -47,7 +47,7 @@ function jsonLd(obj) {
   return `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
 }
 
-export function renderPage({ site, baseUrl, base, page, body, scripts = [], extraJsonLd = [] }) {
+export function renderPage({ site, baseUrl, base, page, body, scripts = [], extraJsonLd = [], googleSiteVerification = '' }) {
   const url = baseUrl + page.path;
   const fullTitle = page.path === '' ? `${site.name}: ${page.title}` : `${page.title} | ${site.name}`;
   const website = {
@@ -71,7 +71,7 @@ export function renderPage({ site, baseUrl, base, page, body, scripts = [], extr
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(fullTitle)}</title>
 <meta name="description" content="${escapeHtml(page.description)}">
-<link rel="canonical" href="${escapeHtml(url)}">
+${googleSiteVerification ? `<meta name="google-site-verification" content="${escapeHtml(googleSiteVerification)}">\n` : ''}<link rel="canonical" href="${escapeHtml(url)}">
 ${page.noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta name="theme-color" content="#0b5cad">
 <meta property="og:type" content="${page.ogType || 'website'}">
 <meta property="og:site_name" content="${escapeHtml(site.name)}">

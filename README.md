@@ -24,7 +24,7 @@ These come from the owner's decisions and are enforced by tests where possible:
 ## Layout
 
 ```
-config/site.json        name, tagline, default BASE_URL, repository URL, content date
+config/site.json        name, tagline, default BASE_URL, repository URL, content date, googleSiteVerification
 config/referrals.json   referral links (empty by default)
 content/                editorial content: pages.json, guides.json, routes.json, HTML fragments
 data/bcv-history.json   BCV history written by scripts/fetch-bcv.js (committed by the workflow)
@@ -59,6 +59,29 @@ python3 -m http.server 8000 -d /tmp/cobro-claro-preview
 ```
 
 The build overwrites files in the output directory but does not delete old ones. Delete `dist/` yourself before a build if you removed a page.
+
+## Google Search Console verification
+
+Search Console verifies a URL-prefix property (`https://thebroje.github.io/cobro-claro/`) with an HTML tag such as `<meta name="google-site-verification" content="..." />`.
+
+1. The owner adds the property, opens **HTML tag** and sends only the `content` value. It is public (it ends up in the page source), not a secret.
+2. Put it in `config/site.json`: `"googleSiteVerification": "<content value>"`. The default is `""`, which renders nothing.
+3. Build and deploy. The home page (`index.html`) gets exactly one `<meta name="google-site-verification" content="...">` in its `<head>`; no other page carries it.
+4. The owner then presses **Verify** in Search Console and submits `sitemap.xml`.
+
+The value must be 10–100 characters of letters, digits, `-` and `_` (paste only the `content` value, without quotes or the tag). Anything else stops the build with exit code 1 and, for example:
+
+```
+error: config/site.json googleSiteVerification is not a valid Google site verification token: use only the content value, 10-100 letters, digits, "-" or "_"
+```
+
+Build-time override: a non-empty `GOOGLE_SITE_VERIFICATION` environment variable wins over the config value (an empty one is ignored) and is validated the same way (the message then names `GOOGLE_SITE_VERIFICATION`).
+
+```sh
+GOOGLE_SITE_VERIFICATION=<content value> node scripts/build.js
+```
+
+The GitHub workflows do not pass this variable, so on GitHub Pages use `config/site.json`. On Cloudflare Pages it can be set as a build environment variable. Keep the tag after verification: Google re-checks it, and removing it can unverify the property.
 
 ## Referral links
 
