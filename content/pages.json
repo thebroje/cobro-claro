@@ -1,0 +1,69 @@
+[
+  {
+    "path": "",
+    "file": "inicio.html",
+    "dynamic": true,
+    "scripts": [
+      "app.js"
+    ],
+    "title": "tasa BCV de hoy y calculadora de cobro en bolívares",
+    "description": "Tasa oficial del BCV para el dólar con su fecha valor, y una calculadora para saber cuántos bolívares te llegan de verdad después de cada comisión."
+  },
+  {
+    "path": "tasa-bcv/",
+    "file": "tasa-bcv.html",
+    "dynamic": true,
+    "scripts": [
+      "app.js"
+    ],
+    "title": "Tasa BCV del dólar hoy: valor oficial e historial",
+    "description": "Valor oficial del dólar publicado por el Banco Central de Venezuela, con fecha valor, hora de actualización, historial y datos descargables en JSON."
+  },
+  {
+    "path": "calculadora-cobro/",
+    "file": "calculadora.html",
+    "dynamic": true,
+    "scripts": [
+      "app.js"
+    ],
+    "title": "Calculadora de cobro: cuántos bolívares te llegan",
+    "description": "Calcula el neto en dólares tras cada comisión, los bolívares que recibes, tu tasa efectiva y la diferencia contra la tasa BCV. Funciona en tu navegador."
+  },
+  {
+    "path": "comparar/",
+    "file": "comparar.html",
+    "title": "Comparar rutas para cobrar en dólares desde Venezuela",
+    "description": "PayPal → Airtm, Contra (USDC) → Binance P2P, Payoneer, Zinli y Airtm: comisiones, límites y tiempos con fuente y fecha; lo no confirmado se indica."
+  },
+  {
+    "path": "guias/",
+    "file": "guias.html",
+    "title": "Guías para cobrar en dólares desde Venezuela",
+    "description": "Guías con fuentes y fechas: cómo cobrar en dólares desde Venezuela siendo freelancer y qué es la tasa BCV, de dónde sale y cómo usarla."
+  },
+  {
+    "path": "metodologia/",
+    "file": "metodologia.html",
+    "title": "Metodología: de dónde salen los datos",
+    "description": "Cómo obtiene Cobro Claro la tasa oficial del BCV, cada cuánto se actualiza, cómo se valida, cuándo se marca como desactualizada y cómo se verifican las rutas."
+  },
+  {
+    "path": "divulgacion/",
+    "file": "divulgacion.html",
+    "title": "Divulgación, enlaces de referido y aviso legal",
+    "description": "Cobro Claro no es asesoría financiera. Cómo se financia el sitio, qué son los enlaces de referido y qué no hacemos con tus datos."
+  },
+  {
+    "path": "sobre/",
+    "file": "sobre.html",
+    "title": "Sobre Cobro Claro",
+    "description": "Qué es Cobro Claro, quién está detrás, cómo se hace el contenido y cómo reportar un error. Un proyecto independiente firmado como marca."
+  },
+  {
+    "path": "404.html",
+    "file": "404.html",
+    "noindex": true,
+    "title": "Página no encontrada",
+    "description": "La página que buscas no existe en Cobro Claro. Vuelve al inicio para ver la tasa BCV de hoy y la calculadora de cobro."
+  }
+]

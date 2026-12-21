@@ -1,0 +1,81 @@
+name: Update BCV rate and deploy
+
+on:
+  schedule:
+    # Weekdays (Mon-Fri) at 08:30, 11:30, 14:30 and 17:30 Venezuelan time.
+    # Venezuela is UTC-4 all year (no DST), so in UTC: 12:30, 15:30, 18:30, 21:30.
+    - cron: '30 12,15,18,21 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      allow_rate_jump:
+        description: 'Accept a rate outside the plausibility bounds (0.85-1.15 of the last rate). Check the value on bcv.org.ve first.'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions:
+  contents: write   # commit data/bcv-history.json
+  pages: write      # deploy to GitHub Pages
+  id-token: write   # required by actions/deploy-pages
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Exit 0: new or last good value (marked stale). Exit 2: no value at all -> job fails.
+      # When every source fails or is rejected, the script prints a ::warning:: annotation.
+      - name: Fetch BCV rate
+        env:
+          ALLOW_RATE_JUMP: ${{ inputs.allow_rate_jump && '1' || '0' }}
+        run: node scripts/fetch-bcv.js
+
+      - name: Test
+        run: npm test
+
+      - name: Commit data/bcv-history.json only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/bcv-history.json
+          if git diff --cached --quiet; then
+            echo "BCV history unchanged"
+          else
+            git commit -m "data: update BCV rate"
+            git push || (git pull --rebase && git push)
+          fi
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build
+        env:
+          # Repository variable BASE_URL wins (custom domain); otherwise the Pages URL.
+          BASE_URL: ${{ vars.BASE_URL || steps.pages.outputs.base_url }}
+        run: node scripts/build.js
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      # Runs after the deploy so the site (with its stale banner) is still published.
+      # Fails the job, so GitHub notifies, when the newest value is older than 2 business days.
+      - name: Check data freshness
+        run: node scripts/check-freshness.js

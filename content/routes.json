@@ -1,0 +1,193 @@
+{
+  "verified": "2026-12-21",
+  "sources": {
+    "vivir-paypal": { "label": "Vivir de Freelance (artículo del 2026-10-28)", "url": "https://vivirdefreelance.com/", "date": "2026-10-28" },
+    "contra-retiros": { "label": "Contra: opciones de retiro para contratistas", "url": "https://client-help.contra.com/en/articles/9708244-payout-options-for-contractors", "date": "2026-08-06" },
+    "deel-retiros": { "label": "Blog de Deel: cobrar en dólares desde Venezuela con stablecoins", "url": "https://www.deel.com/es/blog/stablecoin-cobrar-en-dolares-desde-venezuela/", "date": "2026-10-29" },
+    "vesinfiltro-airtm": { "label": "VE sin Filtro (nota del 2026-10-06)", "url": "https://vesinfiltro.org/", "date": "2026-10-06" }
+  },
+  "payouts": [
+    {
+      "platform": "Contra",
+      "source": "contra-retiros",
+      "items": [
+        { "id": "contra-usdc-gratis", "label": "Retiro en USDC, plan gratis", "percent": 2, "fixed": 0, "display": "2 %" },
+        { "id": "contra-usdc-pro", "label": "Retiro en USDC, plan Pro", "percent": 1, "fixed": 0, "display": "1 %" },
+        { "id": "contra-payoneer", "label": "Retiro a Payoneer", "percent": 0, "fixed": 3, "display": "hasta 3 USD (tope)", "note": "La fuente solo da el tope; la calculadora usa 3 USD como peor caso." },
+        { "id": "contra-paypal", "label": "Retiro a PayPal", "percent": 2, "fixed": 0, "display": "2 %" }
+      ]
+    },
+    {
+      "platform": "Deel",
+      "source": "deel-retiros",
+      "items": [
+        { "id": "deel-payoneer", "label": "Retiro a Payoneer", "percent": 1, "fixed": 0, "display": "1 %" },
+        { "id": "deel-paypal", "label": "Retiro a PayPal", "percent": 2.5, "fixed": 0, "display": "2,5 %" },
+        { "id": "deel-cripto", "label": "Retiro en USDT o USDC", "percent": 1.5, "fixed": 0, "display": "1,5 %" },
+        { "id": "deel-banco-eeuu", "label": "Retiro a banco de EE. UU.", "percent": 0, "fixed": 5, "display": "5 USD" }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "paypal-airtm",
+      "name": "PayPal → Airtm",
+      "summary": "Recibes el pago en PayPal (directo de tu cliente o como retiro desde Contra o Deel), pasas el saldo a Airtm y desde Airtm lo cambias a bolívares con otra persona.",
+      "rateLabel": "Tasa que te ofrecen en Airtm (Bs por USD)",
+      "variantLabel": "Origen del pago",
+      "variants": [
+        {
+          "id": "directo",
+          "label": "Tu cliente te paga en PayPal",
+          "steps": [
+            { "id": "paypal-recibir", "label": "Comisión de PayPal al recibir el pago", "percent": 5.4, "fixed": 0.3, "source": "vivir-paypal" }
+          ]
+        },
+        {
+          "id": "contra",
+          "label": "Retiro desde Contra a PayPal",
+          "steps": [
+            { "id": "contra-retiro", "label": "Retiro de Contra a PayPal", "payout": "contra-paypal" },
+            { "id": "paypal-recibir-retiro", "label": "Comisión de PayPal al recibir el retiro", "percent": 0, "fixed": 0, "status": "sin confirmar" }
+          ]
+        },
+        {
+          "id": "deel",
+          "label": "Retiro desde Deel a PayPal",
+          "steps": [
+            { "id": "deel-retiro", "label": "Retiro de Deel a PayPal", "payout": "deel-paypal" },
+            { "id": "paypal-recibir-retiro", "label": "Comisión de PayPal al recibir el retiro", "percent": 0, "fixed": 0, "status": "sin confirmar" }
+          ]
+        }
+      ],
+      "steps": [
+        { "id": "paypal-fx", "label": "Conversión de moneda en PayPal (solo si hay cambio de moneda)", "percent": 3.5, "fixed": 0, "source": "vivir-paypal", "optional": true, "enabled": false },
+        { "id": "paypal-a-airtm", "label": "Comisión o margen al pasar el saldo de PayPal a Airtm", "percent": 0, "fixed": 0, "status": "sin confirmar" },
+        { "id": "airtm-retiro", "label": "Comisión de Airtm al retirar a bolívares", "percent": 0, "fixed": 0, "status": "sin confirmar" }
+      ],
+      "facts": {
+        "fees": [
+          { "value": "PayPal al recibir: 5,40 % + 0,30 USD, más 3,5 % si hay conversión de moneda.", "source": "vivir-paypal" },
+          { "value": "Retiro de Contra a PayPal: 2 %.", "source": "contra-retiros" },
+          { "value": "Retiro de Deel a PayPal: 2,5 %.", "source": "deel-retiros" },
+          { "value": "PayPal al recibir un retiro de plataforma, paso de PayPal a Airtm y retiro de Airtm a bolívares: sin confirmar." }
+        ],
+        "limits": { "value": "sin confirmar" },
+        "payout": { "value": "sin confirmar" },
+        "venezuela": { "value": "Algunos dominios de Airtm aparecen bloqueados por proveedores de internet en Venezuela.", "source": "vesinfiltro-airtm" }
+      },
+      "notes": [
+        {
+          "text": "La promoción “Cuenta Virtual USA” de Airtm para Venezuela era solo por invitación y terminó el 2026-10-23.",
+          "source": { "label": "Centro de ayuda de Airtm (artículo 47001303011)", "url": "https://help.airtm.com/", "date": null }
+        }
+      ]
+    },
+    {
+      "id": "contra-binance",
+      "name": "Contra (USDC) → Binance P2P",
+      "summary": "Cobras en USDC (desde Contra, o en USDT/USDC desde Deel), envías el saldo a tu cuenta de Binance y lo cambias a bolívares con otra persona en Binance P2P.",
+      "rateLabel": "Tasa entre particulares que te ofrecen (Bs por USD)",
+      "variantLabel": "Origen y plan",
+      "variants": [
+        { "id": "contra-gratis", "label": "Contra, plan gratis", "steps": [ { "id": "contra-retiro", "label": "Retiro de USDC desde Contra (plan gratis)", "payout": "contra-usdc-gratis" } ] },
+        { "id": "contra-pro", "label": "Contra, plan Pro", "steps": [ { "id": "contra-retiro", "label": "Retiro de USDC desde Contra (plan Pro)", "payout": "contra-usdc-pro" } ] },
+        { "id": "deel", "label": "Deel, retiro en USDT o USDC", "steps": [ { "id": "deel-retiro", "label": "Retiro de USDT o USDC desde Deel", "payout": "deel-cripto" } ] }
+      ],
+      "steps": [
+        { "id": "red", "label": "Comisión de red al enviar el saldo a Binance", "percent": 0, "fixed": 0, "status": "sin confirmar" },
+        { "id": "binance-cambio", "label": "Comisión de Binance P2P al cambiar a bolívares", "percent": 0, "fixed": 0, "status": "sin confirmar" }
+      ],
+      "facts": {
+        "fees": [
+          { "value": "Retiro de USDC en Contra: 2 % en el plan gratis, 1 % en el plan Pro.", "source": "contra-retiros" },
+          { "value": "Retiro en USDT o USDC desde Deel: 1,5 %.", "source": "deel-retiros" },
+          { "value": "Comisión de red y comisión de Binance P2P: sin confirmar." }
+        ],
+        "limits": { "value": "sin confirmar" },
+        "payout": { "value": "sin confirmar" },
+        "venezuela": {
+          "value": "Binance P2P admite operaciones en bolívares (VES).",
+          "source": { "label": "Anuncio de Binance", "url": "https://www.binance.com/en/support/announcement/detail/360042024232", "date": "2020-04-17" }
+        }
+      },
+      "notes": [
+        {
+          "text": "Según un sitio de terceros, Binance no tiene licencia de la Sunacrip (el regulador venezolano de criptoactivos).",
+          "source": { "label": "MetaP2P (terceros)", "url": "https://metap2p.io/sunacrip-p2p-2026", "date": "2026-11-10" }
+        },
+        {
+          "text": "Desde el 2026-11-01 rige una nueva categoría del SENIAT (SNAT/2026/00099) relacionada con la tributación de estas operaciones. Consulta a un contador.",
+          "source": { "label": "CriptoNoticias (nota del 2026-11-06)", "url": "https://www.criptonoticias.com/", "date": "2026-11-06" }
+        }
+      ]
+    },
+    {
+      "id": "payoneer",
+      "name": "Payoneer",
+      "summary": "Recibes el pago en Payoneer (directo de tu cliente o como retiro desde Contra o Deel) y luego conviertes el saldo a bolívares por la vía que tengas disponible.",
+      "rateLabel": "Tasa que te ofrecen al convertir (Bs por USD)",
+      "variantLabel": "Origen del pago",
+      "variants": [
+        { "id": "directo", "label": "Tu cliente te paga en Payoneer", "steps": [ { "id": "payoneer-recibir", "label": "Comisión de Payoneer al recibir el pago", "percent": 0, "fixed": 0, "status": "sin confirmar" } ] },
+        { "id": "contra", "label": "Retiro desde Contra a Payoneer", "steps": [ { "id": "contra-retiro", "label": "Retiro de Contra a Payoneer (tope de 3 USD)", "payout": "contra-payoneer" } ] },
+        { "id": "deel", "label": "Retiro desde Deel a Payoneer", "steps": [ { "id": "deel-retiro", "label": "Retiro de Deel a Payoneer", "payout": "deel-payoneer" } ] }
+      ],
+      "steps": [
+        { "id": "payoneer-retiro", "label": "Comisión al retirar o transferir el saldo", "percent": 0, "fixed": 0, "status": "sin confirmar" },
+        { "id": "payoneer-cambio", "label": "Comisión de la plataforma donde cambias a bolívares", "percent": 0, "fixed": 0, "status": "sin confirmar" }
+      ],
+      "facts": {
+        "fees": [
+          { "value": "Retiro de Contra a Payoneer: hasta 3 USD (tope).", "source": "contra-retiros" },
+          { "value": "Retiro de Deel a Payoneer: 1 %.", "source": "deel-retiros" },
+          { "value": "Comisiones de Payoneer al recibir, retirar o transferir: sin confirmar." }
+        ],
+        "limits": { "value": "sin confirmar" },
+        "payout": { "value": "sin confirmar" },
+        "venezuela": {
+          "value": "Payoneer no publica condiciones específicas para Venezuela, según Vivir de Freelance.",
+          "source": { "label": "Vivir de Freelance", "url": "https://vivirdefreelance.com/en/payoneer-en-venezuela", "date": "2026-10-22" }
+        }
+      },
+      "notes": []
+    },
+    {
+      "id": "zinli",
+      "name": "Zinli",
+      "summary": "Recibes o recargas saldo en dólares en Zinli y lo cambias a bolívares con otra persona.",
+      "rateLabel": "Tasa que te ofrecen por tu saldo Zinli (Bs por USD)",
+      "steps": [
+        { "id": "zinli-recarga", "label": "Comisión al recargar o recibir saldo en Zinli", "percent": 0, "fixed": 0, "status": "sin confirmar" },
+        { "id": "zinli-cambio", "label": "Comisión o margen al cambiar el saldo a bolívares", "percent": 0, "fixed": 0, "status": "sin confirmar" }
+      ],
+      "facts": {
+        "fees": { "value": "sin confirmar" },
+        "limits": { "value": "sin confirmar" },
+        "payout": { "value": "sin confirmar" },
+        "venezuela": {
+          "value": "Zinli opera en Venezuela.",
+          "source": { "label": "Preguntas frecuentes de Zinli", "url": "https://www.zinli.com/preguntas-frecuentes", "date": null }
+        }
+      },
+      "notes": []
+    },
+    {
+      "id": "airtm",
+      "name": "Airtm directo",
+      "summary": "Tu cliente te paga directamente en Airtm y desde allí cambias el saldo a bolívares con otra persona.",
+      "rateLabel": "Tasa que te ofrecen en Airtm (Bs por USD)",
+      "steps": [
+        { "id": "airtm-recibir", "label": "Comisión de Airtm al recibir el pago", "percent": 0, "fixed": 0, "status": "sin confirmar" },
+        { "id": "airtm-retiro", "label": "Comisión de Airtm al retirar a bolívares", "percent": 0, "fixed": 0, "status": "sin confirmar" }
+      ],
+      "facts": {
+        "fees": { "value": "sin confirmar" },
+        "limits": { "value": "sin confirmar" },
+        "payout": { "value": "sin confirmar" },
+        "venezuela": { "value": "Algunos dominios de Airtm aparecen bloqueados por proveedores de internet en Venezuela.", "source": "vesinfiltro-airtm" }
+      },
+      "notes": []
+    }
+  ]
+}

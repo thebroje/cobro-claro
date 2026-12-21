@@ -1,0 +1,16 @@
+{
+  "name": "cobro-claro",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static Spanish site: official BCV rate and a cash-out calculator for freelancers in Venezuela.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/build.js",
+    "fetch": "node scripts/fetch-bcv.js"
+  }
+}

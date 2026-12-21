@@ -1,0 +1,30 @@
+<h1>Metodología</h1>
+<p class="lead">De dónde sale cada número de Cobro Claro, cada cuánto se actualiza y qué hacemos cuando algo falla.</p>
+
+<h2>Tasa oficial del BCV</h2>
+<ul>
+<li><strong>Fuente principal</strong>: la página de inicio de <a href="https://www.bcv.org.ve/">bcv.org.ve</a>, donde el BCV publica el tipo de cambio del dólar y su fecha valor. No encontramos una API oficial, así que leemos ese valor directamente de la página.</li>
+<li><strong>Fuente alternativa</strong>: si bcv.org.ve no responde, usamos <a href="https://ve.dolarapi.com/v1/dolares/oficial">ve.dolarapi.com</a>, un servicio gratuito y de código abierto que replica la tasa oficial (<a href="https://dolarapi.com/docs/venezuela" rel="noopener">documentación</a>).</li>
+<li><strong>Certificado de bcv.org.ve</strong>: el servidor del BCV no envía la cadena completa de certificados, por lo que una verificación estricta falla. Solo para ese dominio, y solo cuando el error es justamente esa cadena incompleta, repetimos la conexión sin verificar el certificado. Un certificado vencido, autofirmado o con otro nombre se rechaza y se usa la fuente alternativa. Leemos un dato público, no enviamos información y validamos el número antes de guardarlo.</li>
+<li><strong>Frecuencia</strong>: un proceso automático consulta la tasa varias veces cada día hábil, en horario de Venezuela, y reconstruye el sitio.</li>
+<li><strong>Validación</strong>: el valor debe ser un número positivo y no puede alejarse de forma inverosímil del último valor guardado (aceptamos entre 85 % y 115 % del valor anterior, porque la tasa oficial se mueve despacio). Si no pasa, se descarta y se prueba la otra fuente.</li>
+<li><strong>Historial</strong>: guardamos un valor por fecha valor, con la fecha de consulta y la fuente. Está disponible en <a href="{{base}}datos.json">datos.json</a>.</li>
+<li><strong>Si todo falla</strong>: mostramos el último valor válido y lo marcamos. Si el valor tiene más de 2 días hábiles, aparece un aviso de datos desactualizados. Los feriados no se descuentan.</li>
+</ul>
+
+<h2>Lo que no publicamos</h2>
+<p>Cobro Claro solo publica la tasa oficial del BCV. No consulta, guarda ni muestra tasas entre particulares ni tasas “paralelas”. En la calculadora, esa tasa la escribe cada visitante y el cálculo ocurre en su navegador.</p>
+
+<h2>Comparación de rutas</h2>
+<ul>
+<li>Cada dato lleva su fuente y dos fechas: la fecha de la fuente (si la publica) y “verificado el”, que es el día en que revisamos esa fuente. “Verificado” no significa que lo probamos con una cuenta propia.</li>
+<li>Si no encontramos un dato en una fuente que podamos citar, escribimos “sin confirmar”. No completamos huecos con estimaciones.</li>
+<li>Las comisiones no probadas de primera mano se presentan como tomadas de la fuente citada. Revisamos las rutas al menos una vez al mes.</li>
+<li>En la calculadora, las comisiones con fuente vienen precargadas; las demás vienen en 0. Si la fuente solo da un tope (por ejemplo, “hasta 3 USD”), usamos el tope como peor caso y lo indicamos. Los pasos que dependen de tu caso, como la conversión de moneda, son opcionales y empiezan desactivados.</li>
+</ul>
+
+<h2>Cómo se hace el contenido</h2>
+<p>Los textos se redactan con ayuda de herramientas de inteligencia artificial a partir de las fuentes citadas, y cada dato lleva su enlace y fecha para que puedas comprobarlo. Publicamos pocas guías y las actualizamos cuando cambian los datos; no generamos páginas en masa.</p>
+
+<h2>Errores y correcciones</h2>
+<p>Si encuentras un dato incorrecto o desactualizado, abre un reporte en el <a href="{{repo_url}}/issues">repositorio público</a>. El código del sitio es abierto: puedes revisar exactamente cómo se obtiene y se calcula cada número.</p>

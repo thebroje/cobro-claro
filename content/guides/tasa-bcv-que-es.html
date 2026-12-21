@@ -1,0 +1,33 @@
+<p class="lead">La tasa BCV es el tipo de cambio oficial que publica el Banco Central de Venezuela. Es la referencia que se usa para muchos precios en bolívares, y también la vara para medir cuánto te cuesta tu ruta de cobro.</p>
+
+<h2>Qué es</h2>
+<p>El BCV publica cada día hábil un tipo de cambio de referencia para varias monedas. En su página de inicio, consultada el 21 de diciembre de 2026, aparecen el dólar (USD), el euro (EUR), el yuan (CNY), la lira turca (TRY) y el rublo (RUB), cada uno en bolívares por unidad (<a href="https://www.bcv.org.ve/">bcv.org.ve</a>).</p>
+
+<h2>De dónde sale</h2>
+<p>Según el propio BCV: “El tipo de cambio publicado por el BCV es el promedio ponderado resultante de las operaciones diarias de las mesas de cambio activas de las instituciones bancarias participantes” (<a href="https://www.bcv.org.ve/">bcv.org.ve</a>, consultado el 2026-12-21). La misma página lo describe como “Tipo de Cambio Promedio Ponderado” y cita el Art. 9 del Convenio Cambiario N° 1 y el Art. 3 de la Resolución 19-05-01.</p>
+<p>En otras palabras: no es un número que fije el BCV a mano, sino el promedio de lo que se negoció ese día en las mesas de cambio de los bancos, ponderado por el monto de cada operación.</p>
+
+<h2>Fecha valor y fecha de publicación</h2>
+<p>Cada tasa trae una <strong>fecha valor</strong>: el día en que aplica. El BCV suele publicarla antes de esa fecha. Por ejemplo, el valor de 947,40 Bs por dólar que aplicaba el lunes 21 de diciembre de 2026 se publicó el viernes 19 (<a href="https://acentario.com/" rel="noopener">Acentario</a>, 2026-12-19). Por eso un viernes puedes ver ya la tasa del lunes.</p>
+<p>Cuando alguien te diga “a tasa BCV del día”, conviene aclarar si se refiere a la tasa con fecha valor de hoy o a la última publicada.</p>
+
+<h2>Cómo la obtiene este sitio</h2>
+<p>El BCV no ofrece una API oficial que hayamos encontrado, así que Cobro Claro lee el valor de la página de inicio de bcv.org.ve. Si esa página no responde, usa <a href="https://ve.dolarapi.com/v1/dolares/oficial">ve.dolarapi.com</a>, un servicio gratuito y abierto que replica la tasa oficial (<a href="https://dolarapi.com/docs/venezuela" rel="noopener">documentación</a>). Cada valor se valida antes de guardarse y queda en el <a href="{{base}}tasa-bcv/">historial</a>. Todos los detalles están en la <a href="{{base}}metodologia/">metodología</a>.</p>
+
+<h2>Cómo usarla</h2>
+<ul>
+<li><strong>Para entender un precio</strong>: muchos comercios fijan precios en dólares y cobran en bolívares a la tasa BCV. Multiplica el precio en dólares por la tasa con la fecha valor que use el comercio.</li>
+<li><strong>Para medir tu ruta de cobro</strong>: divide los bolívares que recibiste entre los dólares que cobraste. Eso es tu tasa efectiva. Al compararla con la tasa BCV sabes cuánto se fue en comisiones y en la tasa que aceptaste. La <a href="{{base}}calculadora-cobro/">calculadora</a> lo hace paso a paso.</li>
+<li><strong>Para tus registros</strong>: anota la tasa y su fecha valor junto a cada cobro. El <a href="{{base}}datos.json">historial en JSON</a> sirve para consultar valores pasados.</li>
+</ul>
+
+<h2>Lo que la tasa BCV no es</h2>
+<p>No es la tasa a la que otra persona te cambiará tus dólares. Esa tasa la acuerdas tú en cada operación, y Cobro Claro no la publica. Tampoco es un pronóstico: es el promedio de operaciones ya realizadas.</p>
+
+<h2>Fuentes</h2>
+<ul>
+<li><a href="https://www.bcv.org.ve/">Banco Central de Venezuela</a>: tipo de cambio de referencia y su definición (consultado el 2026-12-21).</li>
+<li><a href="https://acentario.com/" rel="noopener">Acentario</a>: ejemplo de fecha valor y fecha de publicación (2026-12-19).</li>
+<li><a href="https://dolarapi.com/docs/venezuela" rel="noopener">DolarApi: documentación para Venezuela</a>.</li>
+</ul>
+<p class="meta">Fuentes revisadas el {{verified}}. Si un dato cambió, avísanos en el <a href="{{repo_url}}/issues">repositorio</a>.</p>

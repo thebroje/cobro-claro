@@ -1,0 +1,13 @@
+<h1>Calculadora de cobro: ¿cuántos bolívares te llegan?</h1>
+<p class="lead">Elige la ruta y el origen del pago, escribe el monto en dólares y la tasa que te ofrecen, y revisa las comisiones. Verás cada paso, los bolívares que recibes, tu tasa efectiva y la diferencia contra la tasa oficial del BCV.</p>
+{{calculator}}
+<h2>Cómo calcula</h2>
+<ol>
+<li>Parte del monto que te pagan en dólares.</li>
+<li>Resta cada comisión en el orden de la ruta: el porcentaje se aplica sobre lo que queda y luego se suma la parte fija. Redondea a centavos en cada paso. Los pasos opcionales (por ejemplo, la conversión de moneda de PayPal) solo cuentan si los marcas.</li>
+<li>Multiplica el neto en dólares por la tasa que escribiste.</li>
+<li>Tasa efectiva = bolívares recibidos ÷ dólares cobrados.</li>
+<li>Diferencia contra el BCV = tasa efectiva − tasa BCV, también en porcentaje y en bolívares.</li>
+</ol>
+<p>Algunas comisiones vienen precargadas desde fuentes citadas, con su fecha: PayPal al recibir (5,40 % + 0,30 USD, y 3,5 % opcional por conversión de moneda), los retiros de Contra (USDC 2 % en el plan gratis y 1 % en el Pro, Payoneer con tope de 3 USD, PayPal 2 %) y los de Deel (Payoneer 1 %, PayPal 2,5 %, USDT o USDC 1,5 %). Las demás vienen en 0 y dicen “sin confirmar” (revisa la <a href="{{base}}comparar/">comparación de rutas</a>). Cuando la fuente solo da un tope, el cálculo usa el tope como peor caso. Cobro Claro no publica ni consulta tasas entre particulares: la tasa la escribes tú, y el cálculo se hace solo en tu navegador, sin enviar ni guardar datos.</p>
+<p>Un resultado por encima o por debajo de la tasa BCV no es una recomendación: es aritmética sobre los números que escribiste.</p>
