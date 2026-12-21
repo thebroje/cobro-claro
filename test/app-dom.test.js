@@ -30,7 +30,7 @@ test('renders the steps of the default route with source links and the optional 
   assert.equal($('variante').value, 'directo');
   assert.equal($('variante-campo').hidden, false);
   const steps = $('pasos').children;
-  assert.equal(steps.length, 4);
+  assert.equal(steps.length, 6);
   assert.match(steps[0].innerText, /^1\. Comisión de PayPal al recibir el pago fuente: Vivir de Freelance/);
   assert.equal($('paso-0-pct').value, '5,4');
   assert.equal($('paso-0-fijo').value, '0,3');
@@ -47,12 +47,12 @@ test('empty rate shows the prompt instead of a result', async (t) => {
 test('optional step toggle: off shows "no aplica", on applies 3,5 %', async (t) => {
   const { $, type, net } = await loadApp(t);
   type('tasa-usuario', '1000');
-  assert.equal(net(), 'Neto en dólares 94,30 USD');
+  assert.equal(net(), 'Neto en dólares 92,20 USD');
   assert.match($('resultado').innerText, /no aplica/);
   $('paso-1-activo').checked = true;
   $('calc-form').dispatch('change', $('paso-1-activo'));
-  assert.equal(net(), 'Neto en dólares 91,00 USD');
-  assert.match($('resultado').innerText, /Diferencia contra la tasa BCV -37,40 Bs por USD \(-3,95 %\)/);
+  assert.equal(net(), 'Neto en dólares 88,94 USD');
+  assert.match($('resultado').innerText, /Diferencia contra la tasa BCV -58,00 Bs por USD \(-6,12 %\)/);
 });
 
 test('?ruta= preselects the route and variant switching changes the plan fee', async (t) => {
@@ -69,8 +69,30 @@ test('?ruta= preselects the route and variant switching changes the plan fee', a
   assert.match($('pasos').children[0].innerText, /plan Pro/);
   $('ruta').value = 'zinli';
   $('ruta').dispatch('change');
+  assert.equal($('variante-campo').hidden, false);
+  assert.equal($('variante').value, 'zinli-a-zinli');
+  assert.equal(net(), 'Neto en dólares 481,25 USD');
+  $('ruta').value = 'airtm';
+  $('ruta').dispatch('change');
   assert.equal($('variante-campo').hidden, true);
-  assert.equal(net(), 'Neto en dólares 500,00 USD');
+  assert.equal(net(), 'Neto en dólares 495,00 USD');
+});
+
+test('a step with a source minimum shows an editable minimum field and applies it', async (t) => {
+  const { $, type, net } = await loadApp(t, { search: '?ruta=zinli' });
+  $('variante').value = 'tarjeta';
+  $('variante').dispatch('change');
+  assert.equal($('paso-0-min'), null, 'no minimum field for the top-up step');
+  assert.equal($('paso-1-min').value, '2');
+  assert.equal($('paso-1-pct').value, '2,5');
+  type('monto', '50');
+  type('tasa-usuario', '1000');
+  assert.equal(net(), 'Neto en dólares 46,12 USD');
+  type('paso-1-min', '0');
+  assert.equal(net(), 'Neto en dólares 46,92 USD');
+  $('paso-0-activo').checked = false;
+  $('calc-form').dispatch('change', $('paso-0-activo'));
+  assert.equal(net(), 'Neto en dólares 48,75 USD');
 });
 
 test('an unknown ?ruta= keeps the default route', async (t) => {

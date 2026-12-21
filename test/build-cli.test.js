@@ -26,6 +26,6 @@ test('--out <dir> still builds there', (t) => {
   const out = join(tempDir(t), 'dist');
   const r = cli(['--out', out]);
   assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stdout, /^built 11 pages for /);
+  assert.match(r.stdout, /^built 13 pages for /);
   assert.ok(existsSync(join(out, 'index.html')));
 });

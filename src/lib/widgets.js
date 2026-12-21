@@ -40,6 +40,7 @@ export function calculatorData({ latest, routes }) {
         label: v.label,
         steps: v.steps.map((s) => {
           const out = { label: s.label, percent: s.percent, fixed: s.fixed, status: s.status, source: s.source, optional: s.optional, enabled: s.enabled };
+          if (s.min !== undefined) out.min = s.min;
           if (s.note) out.note = s.note;
           return out;
         }),
@@ -130,14 +131,24 @@ function fact(item, verified, data) {
   return lines.length > 1 ? `<ul class="datos">${lines.map((l) => `<li>${l}</li>`).join('')}</ul>` : lines[0];
 }
 
-/** routes: raw routes from content/routes.json; data: the whole file (for source keys). */
-export function comparison({ data, verified, base }) {
+/**
+ * routes: raw routes from content/routes.json; data: the whole file (for source keys).
+ * guides: content/guides.json, used to link the slugs listed in a route's "guides".
+ */
+export function comparison({ data, verified, base, guides = [] }) {
   return data.routes
     .map((r) => {
       const routeNotes = r.notes ?? [];
       const notes = routeNotes.length
         ? `<ul class="notas">${routeNotes.map((n) => `<li>${escapeHtml(n.text)} ${sourceLine(sourceOf(n.source, data), verified)}</li>`).join('')}</ul>`
         : '';
+      const related = (r.guides ?? [])
+        .map((slug) => {
+          const g = guides.find((x) => x.slug === slug);
+          if (!g) throw new Error(`routes.json: unknown guide "${slug}" in route ${r.id}`);
+          return `<p class="guia-relacionada">Guía relacionada: <a href="${escapeHtml(base)}guias/${escapeHtml(g.slug)}/">${escapeHtml(g.title)}</a></p>\n`;
+        })
+        .join('');
       return `<section class="ruta" id="ruta-${escapeHtml(r.id)}" aria-labelledby="h-${escapeHtml(r.id)}">
 <h2 id="h-${escapeHtml(r.id)}">${escapeHtml(r.name)}</h2>
 <p>${escapeHtml(r.summary)}</p>
@@ -151,7 +162,7 @@ export function comparison({ data, verified, base }) {
 </tbody>
 </table></div>
 ${notes}
-<p><a href="${escapeHtml(base)}calculadora-cobro/?ruta=${escapeHtml(r.id)}">Calcular esta ruta con tus comisiones</a></p>
+${related}<p><a href="${escapeHtml(base)}calculadora-cobro/?ruta=${escapeHtml(r.id)}">Calcular esta ruta con tus comisiones</a></p>
 </section>`;
     })
     .join('\n');
@@ -181,6 +192,42 @@ ${notes}<p>${sourceLine(p.source, verified, 'Fuente: sin confirmar')}</p>`;
 <p>Si cobras por una plataforma para freelancers, su retiro es el primer paso de la ruta. La calculadora usa estos valores cuando eliges Contra o Deel como origen.</p>
 ${blocks}
 </section>`;
+}
+
+const isText = (v) => typeof v === 'string' && v.trim() !== '';
+
+/** Checks the optional "faq" list of a guide: [{ q, a, source?: { label, url } }]. */
+export function validateFaq(faq, where) {
+  if (faq === undefined) return;
+  if (!Array.isArray(faq)) throw new Error(`${where}: faq must be a list`);
+  faq.forEach((item, i) => {
+    if (!item || !isText(item.q) || !isText(item.a)) throw new Error(`${where}: faq entry ${i + 1} needs a question (q) and an answer (a)`);
+    if (item.source !== undefined && (!item.source || !isText(item.source.label) || !/^https:\/\//.test(item.source.url ?? ''))) {
+      throw new Error(`${where}: faq entry ${i + 1} source needs a label and an https:// url`);
+    }
+  });
+}
+
+/** Visible FAQ block of a guide; the same text feeds faqJsonLd so both always match. */
+export function faqSection(faq = []) {
+  if (!faq.length) return '';
+  const items = faq
+    .map((f) => {
+      const src = f.source ? ` <span class="fuente">Fuente: <a href="${escapeHtml(f.source.url)}" rel="noopener">${escapeHtml(f.source.label)}</a></span>` : '';
+      return `<h3>${escapeHtml(f.q)}</h3>\n<p>${escapeHtml(f.a)}${src}</p>`;
+    })
+    .join('\n');
+  return `<section class="faq" aria-labelledby="faq-titulo">\n<h2 id="faq-titulo">Preguntas frecuentes</h2>\n${items}\n</section>`;
+}
+
+/** schema.org FAQPage for the same entries (plain text, as shown on the page). */
+export function faqJsonLd(faq) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: 'es',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
 }
 
 export function guideList(guides, base) {

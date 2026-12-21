@@ -9,15 +9,15 @@ import { resolveRoutes } from '../src/lib/routes.js';
 const data = JSON.parse(readFileSync(join(ROOT, 'content', 'routes.json'), 'utf8'));
 const routes = resolveRoutes(data);
 const BCV = 947.4028;
-const asInput = (steps) => steps.map((s) => ({ label: s.label, percent: s.percent, fixed: s.fixed, enabled: s.enabled }));
+const asInput = (steps) => steps.map((s) => ({ label: s.label, percent: s.percent, fixed: s.fixed, enabled: s.enabled, ...(s.min !== undefined ? { min: s.min } : {}) }));
 const variant = (routeId, variantId) => routes.find((r) => r.id === routeId).variants.find((v) => v.id === variantId);
 
 // Fee values below are arbitrary test inputs, not claims about any platform (all steps enabled).
 const cases = {
   'paypal-airtm': {
-    amount: 100, rate: 1100, fees: [[5.4, 0.3], [0, 0], [2, 0], [1, 0]],
-    fee: [5.7, 0, 1.89, 0.92], net: [94.3, 94.3, 92.41, 91.49],
-    bolivares: 100639, effective: 1006.39, atBcv: 94740.28, diffBs: 5898.72, diffRate: 58.99, diffPct: 6.23,
+    amount: 100, rate: 1100, fees: [[5.4, 0.3], [0, 0], [2, 0], [1, 0], [0.5, 0.2], [0, 0.1]],
+    fee: [5.7, 0, 1.89, 0.92, 0.66, 0.1], net: [94.3, 94.3, 92.41, 91.49, 90.83, 90.73],
+    bolivares: 99803, effective: 998.03, atBcv: 94740.28, diffBs: 5062.72, diffRate: 50.63, diffPct: 5.34,
   },
   'contra-binance': {
     amount: 500, rate: 1000, fees: [[3, 0], [0, 1], [0.5, 0]],
@@ -35,25 +35,29 @@ const cases = {
     bolivares: 47304.6, effective: 946.09, atBcv: 47370.14, diffBs: -65.54, diffRate: -1.31, diffPct: -0.14,
   },
   airtm: {
-    amount: 200, rate: 1000, fees: [[2.5, 0], [1, 0.5]],
-    fee: [5, 2.45], net: [195, 192.55],
-    bolivares: 192550, effective: 962.75, atBcv: 189480.56, diffBs: 3069.44, diffRate: 15.35, diffPct: 1.62,
+    amount: 200, rate: 1000, fees: [[2.5, 0], [1, 0.5], [0.5, 0]],
+    fee: [5, 2.45, 0.96], net: [195, 192.55, 191.59],
+    bolivares: 191590, effective: 957.95, atBcv: 189480.56, diffBs: 2109.44, diffRate: 10.55, diffPct: 1.11,
   },
 };
 
-// Sourced defaults (research 03), USD 100 at a typed rate of 1000 Bs per USD, optional steps off.
+// Sourced defaults (research 03 and 05), USD 100 at a typed rate of 1000 Bs per USD, optional
+// steps at their default state (PayPal FX off, Zinli card top-up on).
 const defaults = {
-  'paypal-airtm/directo': { net: 94.3, bs: 94300, eff: 943, diffRate: -4.4, diffPct: -0.46 },
-  'paypal-airtm/contra': { net: 98, bs: 98000, eff: 980, diffRate: 32.6, diffPct: 3.44 },
-  'paypal-airtm/deel': { net: 97.5, bs: 97500, eff: 975, diffRate: 27.6, diffPct: 2.91 },
+  'paypal-airtm/directo': { net: 92.2, bs: 92200, eff: 922, diffRate: -25.4, diffPct: -2.68 },
+  'paypal-airtm/contra': { net: 95.84, bs: 95840, eff: 958.4, diffRate: 11, diffPct: 1.16 },
+  'paypal-airtm/deel': { net: 95.35, bs: 95350, eff: 953.5, diffRate: 6.1, diffPct: 0.64 },
   'contra-binance/contra-gratis': { net: 98, bs: 98000, eff: 980, diffRate: 32.6, diffPct: 3.44 },
   'contra-binance/contra-pro': { net: 99, bs: 99000, eff: 990, diffRate: 42.6, diffPct: 4.5 },
   'contra-binance/deel': { net: 98.5, bs: 98500, eff: 985, diffRate: 37.6, diffPct: 3.97 },
   'payoneer/directo': { net: 100, bs: 100000, eff: 1000, diffRate: 52.6, diffPct: 5.55 },
   'payoneer/contra': { net: 97, bs: 97000, eff: 970, diffRate: 22.6, diffPct: 2.39 },
   'payoneer/deel': { net: 99, bs: 99000, eff: 990, diffRate: 42.6, diffPct: 4.5 },
-  'zinli/base': { net: 100, bs: 100000, eff: 1000, diffRate: 52.6, diffPct: 5.55 },
-  'airtm/base': { net: 100, bs: 100000, eff: 1000, diffRate: 52.6, diffPct: 5.55 },
+  'zinli/zinli-a-zinli': { net: 96.25, bs: 96250, eff: 962.5, diffRate: 15.1, diffPct: 1.59 },
+  'zinli/mercantil': { net: 92.4, bs: 92400, eff: 924, diffRate: -23.4, diffPct: -2.47 },
+  'zinli/cajero': { net: 91.44, bs: 91440, eff: 914.4, diffRate: -33, diffPct: -3.48 },
+  'zinli/tarjeta': { net: 93.84, bs: 93840, eff: 938.4, diffRate: -9, diffPct: -0.95 },
+  'airtm/base': { net: 99, bs: 99000, eff: 990, diffRate: 42.6, diffPct: 4.5 },
 };
 
 test('every route has a calculator test case', () => {
@@ -106,7 +110,7 @@ for (const [key, d] of Object.entries(defaults)) {
 test('PayPal direct: 5,40 % + 0,30 by default; the 3,5 % FX step is optional and starts off', () => {
   const v = variant('paypal-airtm', 'directo');
   const off = computeCashout({ amountUsd: 100, steps: asInput(v.steps), userRate: 1000, bcvRate: BCV });
-  assert.deepEqual(off.steps.map((s) => s.fee), [5.7, 0, 0, 0]);
+  assert.deepEqual(off.steps.map((s) => s.fee), [5.7, 0, 0, 1.17, 0.93, 0]);
   assert.equal(off.steps[1].skipped, true);
   assert.equal(off.steps[0].skipped, false);
   const on = computeCashout({
@@ -114,12 +118,58 @@ test('PayPal direct: 5,40 % + 0,30 by default; the 3,5 % FX step is optional and
     steps: asInput(v.steps).map((s, i) => (i === 1 ? { ...s, enabled: true } : s)),
     userRate: 1000, bcvRate: BCV,
   });
-  assert.deepEqual(on.steps.map((s) => s.fee), [5.7, 3.3, 0, 0]);
-  assert.equal(on.netUsd, 91);
-  assert.equal(on.bolivares, 91000);
-  assert.equal(on.effectiveRate, 910);
-  assert.equal(on.diffRate, -37.4);
-  assert.equal(on.diffPercent, -3.95);
+  assert.deepEqual(on.steps.map((s) => s.fee), [5.7, 3.3, 0, 1.16, 0.9, 0]);
+  assert.equal(on.netUsd, 88.94);
+  assert.equal(on.bolivares, 88940);
+  assert.equal(on.effectiveRate, 889.4);
+  assert.equal(on.diffRate, -58);
+  assert.equal(on.diffPercent, -6.12);
+});
+
+test('a step minimum charges the larger of the computed fee and the minimum', () => {
+  const run = (amountUsd, step) => computeCashout({ amountUsd, steps: [{ label: 'a', ...step }], userRate: 1000, bcvRate: BCV });
+  // 2,5 % of 50 = 1,25 < 2 -> 2; 2,5 % of 100 = 2,50 > 2 -> 2,50
+  assert.equal(run(50, { percent: 2.5, fixed: 0, min: 2 }).steps[0].fee, 2);
+  assert.equal(run(100, { percent: 2.5, fixed: 0, min: 2 }).steps[0].fee, 2.5);
+  // 5 % with a 1,50 minimum equals "1,50 below 30 USD, 5 % above"
+  assert.equal(run(20, { percent: 5, fixed: 0, min: 1.5 }).steps[0].fee, 1.5);
+  assert.equal(run(30, { percent: 5, fixed: 0, min: 1.5 }).steps[0].fee, 1.5);
+  assert.equal(run(40, { percent: 5, fixed: 0, min: 1.5 }).steps[0].fee, 2);
+  // the minimum never exceeds what is left
+  const small = run(1, { percent: 5, fixed: 0, min: 1.5 });
+  assert.deepEqual([small.steps[0].fee, small.netUsd], [1, 0]);
+  // a skipped optional step charges nothing, minimum included
+  assert.equal(run(50, { percent: 2.5, fixed: 0, min: 2, enabled: false }).steps[0].fee, 0);
+  // no minimum: unchanged behavior
+  assert.equal(run(50, { percent: 2.5, fixed: 0 }).steps[0].fee, 1.25);
+});
+
+test('a negative or invalid step minimum returns ok:false', () => {
+  for (const min of [-1, NaN]) {
+    const r = computeCashout({ amountUsd: 10, steps: [{ label: 'a', percent: 1, fixed: 0, min }], userRate: 1000, bcvRate: BCV });
+    assert.equal(r.ok, false, String(min));
+    assert.match(r.error, /mínim/);
+  }
+});
+
+test('Zinli defaults: card top-up 3,75 % then the exit fee, with the source minimums', () => {
+  const steps = (id) => asInput(variant('zinli', id).steps);
+  const card50 = computeCashout({ amountUsd: 50, steps: steps('tarjeta'), userRate: 1000, bcvRate: BCV });
+  assert.deepEqual(card50.steps.map((s) => s.fee), [1.88, 2]);
+  assert.equal(card50.netUsd, 46.12);
+  const atm20 = computeCashout({ amountUsd: 20, steps: steps('cajero'), userRate: 1000, bcvRate: BCV });
+  assert.deepEqual(atm20.steps.map((s) => s.fee), [0.75, 1.5]);
+  assert.equal(atm20.netUsd, 17.75);
+  const noTopUp = computeCashout({ amountUsd: 100, steps: steps('mercantil').map((s, i) => (i === 0 ? { ...s, enabled: false } : s)), userRate: 1000, bcvRate: BCV });
+  assert.deepEqual(noTopUp.steps.map((s) => s.fee), [0, 4]);
+  assert.equal(noTopUp.netUsd, 96);
+});
+
+test('Airtm default: cashier margin starts at 1 %, the low end of the 1-5 % range', () => {
+  const r = computeCashout({ amountUsd: 300, steps: asInput(variant('airtm', 'base').steps), userRate: 1000, bcvRate: BCV });
+  assert.deepEqual(r.steps.map((s) => s.fee), [0, 3, 0]);
+  assert.equal(r.netUsd, 297);
+  assert.equal(r.bolivares, 297000);
 });
 
 test('switching the Contra plan changes the payout fee (free 2 %, Pro 1 %), Deel is 1,5 %', () => {

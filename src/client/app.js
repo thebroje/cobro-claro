@@ -69,6 +69,7 @@ if (form && dataNode) {
       ...currentVariant().steps.map((s, i) => {
         const pctId = `paso-${i}-pct`;
         const fixId = `paso-${i}-fijo`;
+        const minId = `paso-${i}-min`;
         const box = el(
           'div',
           { class: 'paso' },
@@ -86,6 +87,9 @@ if (form && dataNode) {
             { class: 'paso-campos' },
             el('div', {}, el('label', { for: pctId, text: 'Porcentaje (%)' }), el('input', { id: pctId, type: 'text', inputmode: 'decimal', autocomplete: 'off', value: decimal(s.percent) })),
             el('div', {}, el('label', { for: fixId, text: 'Fijo (USD)' }), el('input', { id: fixId, type: 'text', inputmode: 'decimal', autocomplete: 'off', value: decimal(s.fixed) })),
+            ...(s.min !== undefined
+              ? [el('div', {}, el('label', { for: minId, text: 'Mínimo (USD)' }), el('input', { id: minId, type: 'text', inputmode: 'decimal', autocomplete: 'off', value: decimal(s.min) }))]
+              : []),
           ),
         );
         return box;
@@ -96,13 +100,15 @@ if (form && dataNode) {
   function compute() {
     const route = currentRoute();
     const steps = currentVariant().steps.map((s, i) => {
-      const toggle = document.getElementById(`paso-${i}-activo`);
-      return {
+      const toggle = s.optional ? document.getElementById(`paso-${i}-activo`) : null;
+      const step = {
         label: s.label,
         percent: parseDecimal(document.getElementById(`paso-${i}-pct`).value || '0'),
         fixed: parseDecimal(document.getElementById(`paso-${i}-fijo`).value || '0'),
         enabled: toggle ? toggle.checked : true,
       };
+      if (s.min !== undefined) step.min = parseDecimal(document.getElementById(`paso-${i}-min`).value || '0');
+      return step;
     });
     if (rateEcho) rateEcho.textContent = describeRate(rateInput.value);
     if (!rateInput.value.trim()) {

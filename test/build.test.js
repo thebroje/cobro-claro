@@ -9,6 +9,7 @@ const BASE = 'https://thebroje.github.io/cobro-claro/';
 const PAGES = [
   '', 'tasa-bcv/', 'calculadora-cobro/', 'comparar/', 'guias/',
   'guias/como-cobrar-en-dolares-desde-venezuela/', 'guias/tasa-bcv-que-es/',
+  'guias/zinli-venezuela/', 'guias/airtm-venezuela/',
   'metodologia/', 'divulgacion/', 'sobre/', '404.html',
 ];
 const fileFor = (p) => (p.endsWith('.html') ? p : p + 'index.html');

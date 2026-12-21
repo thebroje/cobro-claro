@@ -4,7 +4,20 @@
     "vivir-paypal": { "label": "Vivir de Freelance (artículo del 2026-10-28)", "url": "https://vivirdefreelance.com/", "date": "2026-10-28" },
     "contra-retiros": { "label": "Contra: opciones de retiro para contratistas", "url": "https://client-help.contra.com/en/articles/9708244-payout-options-for-contractors", "date": "2026-08-06" },
     "deel-retiros": { "label": "Blog de Deel: cobrar en dólares desde Venezuela con stablecoins", "url": "https://www.deel.com/es/blog/stablecoin-cobrar-en-dolares-desde-venezuela/", "date": "2026-10-29" },
-    "vesinfiltro-airtm": { "label": "VE sin Filtro (nota del 2026-10-06)", "url": "https://vesinfiltro.org/", "date": "2026-10-06" }
+    "vesinfiltro-airtm": { "label": "VE sin Filtro (nota del 2026-10-06)", "url": "https://vesinfiltro.org/", "date": "2026-10-06" },
+    "zinli-faq": { "label": "Zinli: preguntas frecuentes", "url": "https://www.zinli.com/preguntas-frecuentes", "date": null },
+    "airtm-como-funciona": { "label": "Airtm: cómo funciona (página de marzo de 2026)", "url": "https://www.airtm.com/es/como-funciona-airtm/", "date": null },
+    "airtm-terminos": { "label": "Airtm: términos y condiciones", "url": "https://www.airtm.com/es/terminos-y-condiciones/", "date": "2026-12-14" },
+    "airtm-cv-ve": { "label": "Centro de ayuda de Airtm: comisiones de la Cuenta Virtual USA en Venezuela (artículo 47001265604, modificado el 26 sep, sin año visible)", "url": "https://help.airtm.com/es-LA/support/solutions/articles/47001265604", "date": null },
+    "airtm-cv-acceso": { "label": "Centro de ayuda de Airtm: países con acceso a la Cuenta Virtual USA (artículo 47001259147, sin fecha visible)", "url": "https://help.airtm.com/es-LA/support/solutions/articles/47001259147", "date": null },
+    "airtm-cv-promo": { "label": "Centro de ayuda de Airtm: reembolso de comisiones de la Cuenta Virtual USA (artículo 47001302773, modificado el 5 oct, sin año visible)", "url": "https://help.airtm.com/es-LA/support/solutions/articles/47001302773", "date": null },
+    "airtm-envios": { "label": "Centro de ayuda de Airtm: envíos entre usuarios (artículo 47001198097, modificado el 3 jun, sin año visible)", "url": "https://help.airtm.com/es-LA/support/solutions/articles/47001198097", "date": null },
+    "airtm-limites-ve": { "label": "Centro de ayuda de Airtm: límites para Venezuela (artículo 47001198089, modificado el 17 nov, sin año visible)", "url": "https://help.airtm.com/es-LA/support/solutions/articles/47001198089", "date": null },
+    "airtm-qr-promo": { "label": "Centro de ayuda de Airtm: reembolso de 20 % en pagos QR (artículo 47001309506, modificado el 4 dic, sin año visible)", "url": "https://help.airtm.com/es-LA/support/solutions/articles/47001309506", "date": null },
+    "cryptonews-airtm": { "label": "Cryptonews, fuente secundaria (medición de Espacio Público)", "url": "https://cryptonews.net/es/news/market/33878662/", "date": "2026-12-10" },
+    "eldiario-bloqueos": { "label": "El Diario, fuente secundaria (medición de Espacio Público)", "url": "https://eldiario.com/2026/12/18/sitios-web-bloqueados-venezuela/", "date": "2026-12-18" },
+    "vesinfiltro-csv": { "label": "VE sin Filtro: datos de bloqueos, fuente secundaria", "url": "https://bloqueos.vesinfiltro.org/static/blocking-data-2026-10-30.csv", "date": "2026-10-30" },
+    "2001-zinli-marzo": { "label": "2001online, fuente secundaria", "url": "https://2001online.com/servicios/reportan-retencion-de-fondos-en-cuentas-zinli-en-venezuela-esto-es-lo-que-se-sabe-20263261300", "date": "2026-03-26" }
   },
   "payouts": [
     {
@@ -32,9 +45,10 @@
     {
       "id": "paypal-airtm",
       "name": "PayPal → Airtm",
-      "summary": "Recibes el pago en PayPal (directo de tu cliente o como retiro desde Contra o Deel), pasas el saldo a Airtm y desde Airtm lo cambias a bolívares con otra persona.",
+      "summary": "Recibes el pago en PayPal (directo de tu cliente o como retiro desde Contra o Deel), lo retiras a tu Cuenta Virtual USA de Airtm y desde Airtm lo cambias a bolívares con un cajero.",
       "rateLabel": "Tasa que te ofrecen en Airtm (Bs por USD)",
       "variantLabel": "Origen del pago",
+      "guides": [ "airtm-venezuela" ],
       "variants": [
         {
           "id": "directo",
@@ -62,25 +76,36 @@
       ],
       "steps": [
         { "id": "paypal-fx", "label": "Conversión de moneda en PayPal (solo si hay cambio de moneda)", "percent": 3.5, "fixed": 0, "source": "vivir-paypal", "optional": true, "enabled": false },
-        { "id": "paypal-a-airtm", "label": "Comisión o margen al pasar el saldo de PayPal a Airtm", "percent": 0, "fixed": 0, "status": "sin confirmar" },
-        { "id": "airtm-retiro", "label": "Comisión de Airtm al retirar a bolívares", "percent": 0, "fixed": 0, "status": "sin confirmar" }
+        { "id": "paypal-retiro-cv", "label": "Comisión de PayPal al retirar a la Cuenta Virtual USA", "percent": 0, "fixed": 0, "status": "sin confirmar" },
+        { "id": "airtm-cv-usa", "label": "Cuenta Virtual USA de Airtm al recibir el ACH (Venezuela)", "percent": 0.5, "fixed": 0.7, "source": "airtm-cv-ve", "note": "Airtm cobra 0,70 USDC + 0,50 %. La calculadora lo cuenta como 0,70 USD." },
+        { "id": "airtm-cajero", "label": "Margen del cajero al retirar a bolívares en Airtm (de 1 a 5 % según Airtm)", "percent": 1, "fixed": 0, "source": "airtm-como-funciona", "note": "Airtm da un rango de 1 a 5 %; la calculadora parte de 1 %, el extremo bajo. Cambia el valor por el que te muestre Airtm antes de confirmar. Si la tasa que escribiste ya incluye ese margen, pon este paso en 0." },
+        { "id": "airtm-servicio", "label": "Tarifa de servicio y escrow de Airtm", "percent": 0, "fixed": 0, "status": "sin confirmar" }
       ],
       "facts": {
         "fees": [
           { "value": "PayPal al recibir: 5,40 % + 0,30 USD, más 3,5 % si hay conversión de moneda.", "source": "vivir-paypal" },
           { "value": "Retiro de Contra a PayPal: 2 %.", "source": "contra-retiros" },
           { "value": "Retiro de Deel a PayPal: 2,5 %.", "source": "deel-retiros" },
-          { "value": "PayPal al recibir un retiro de plataforma, paso de PayPal a Airtm y retiro de Airtm a bolívares: sin confirmar." }
+          { "value": "Cuenta Virtual USA de Airtm para Venezuela: 0,70 USDC + 0,50 % por ACH o Wire, sin costo de apertura ni de mantenimiento.", "source": "airtm-cv-ve" },
+          { "value": "Margen del cajero al retirar a bolívares: de 1 % a 5 %.", "source": "airtm-como-funciona" },
+          { "value": "PayPal al recibir un retiro de plataforma, comisión de PayPal al retirar a la Cuenta Virtual USA y tarifa de servicio y escrow de Airtm: sin confirmar." }
         ],
-        "limits": { "value": "sin confirmar" },
-        "payout": { "value": "sin confirmar" },
-        "venezuela": { "value": "Algunos dominios de Airtm aparecen bloqueados por proveedores de internet en Venezuela.", "source": "vesinfiltro-airtm" }
+        "limits": [
+          { "value": "Cuenta Virtual USA: ACH de terceros hasta 2.000 USD; ACH de cuenta propia hasta 100.000 USD; Wire de 1.501 a 100.000 USD.", "source": "airtm-cv-ve" },
+          { "value": "Airtm en Venezuela: recibir hasta 2.000 USD por semana y 4.000 USD por mes; retirar hasta 1.000 USD por semana y 3.000 USD por mes.", "source": "airtm-limites-ve" }
+        ],
+        "payout": { "value": "Cuenta Virtual USA: de 1 a 5 días hábiles.", "source": "airtm-cv-ve" },
+        "venezuela": [
+          { "value": "Venezuela puede usar la Cuenta Virtual USA si cumple los criterios de Airtm.", "source": "airtm-cv-acceso" },
+          { "value": "Algunos dominios de Airtm aparecen bloqueados por proveedores de internet en Venezuela.", "source": "vesinfiltro-airtm" }
+        ]
       },
       "notes": [
         {
           "text": "La promoción “Cuenta Virtual USA” de Airtm para Venezuela era solo por invitación y terminó el 2026-10-23.",
           "source": { "label": "Centro de ayuda de Airtm (artículo 47001303011)", "url": "https://help.airtm.com/", "date": null }
-        }
+        },
+        { "text": "Airtm reembolsa las comisiones de la Cuenta Virtual USA hasta 1.000 USDC fondeados, del 22 de julio al 31 de diciembre de 2026. La calculadora no lo descuenta.", "source": "airtm-cv-promo" }
       ]
     },
     {
@@ -155,39 +180,97 @@
     {
       "id": "zinli",
       "name": "Zinli",
-      "summary": "Recibes o recargas saldo en dólares en Zinli y lo cambias a bolívares con otra persona.",
-      "rateLabel": "Tasa que te ofrecen por tu saldo Zinli (Bs por USD)",
-      "steps": [
-        { "id": "zinli-recarga", "label": "Comisión al recargar o recibir saldo en Zinli", "percent": 0, "fixed": 0, "status": "sin confirmar" },
-        { "id": "zinli-cambio", "label": "Comisión o margen al cambiar el saldo a bolívares", "percent": 0, "fixed": 0, "status": "sin confirmar" }
-      ],
-      "facts": {
-        "fees": { "value": "sin confirmar" },
-        "limits": { "value": "sin confirmar" },
-        "payout": { "value": "sin confirmar" },
-        "venezuela": {
-          "value": "Zinli opera en Venezuela.",
-          "source": { "label": "Preguntas frecuentes de Zinli", "url": "https://www.zinli.com/preguntas-frecuentes", "date": null }
+      "summary": "Recargas o recibes saldo en dólares en Zinli y luego lo sacas: se lo envías a otra persona que te paga en bolívares, envías bolívares a una cuenta de Mercantil, retiras en un cajero o lo envías a una tarjeta de débito.",
+      "rateLabel": "Tasa que te ofrecen o que te muestra la app (Bs por USD)",
+      "variantLabel": "Cómo sacas el saldo de Zinli",
+      "guides": [ "zinli-venezuela" ],
+      "variants": [
+        {
+          "id": "zinli-a-zinli",
+          "label": "Envías el saldo a otro usuario Zinli que te paga en bolívares",
+          "steps": [
+            { "id": "zinli-recarga", "label": "Recarga de saldo Zinli con tarjeta Visa o Mastercard", "percent": 3.75, "fixed": 0, "source": "zinli-faq", "optional": true, "enabled": true, "note": "Si el saldo te llega de otro usuario Zinli, ese envío es gratis según Zinli: desmarca este paso." },
+            { "id": "zinli-envio", "label": "Envío de Zinli a Zinli", "percent": 0, "fixed": 0, "source": "zinli-faq" }
+          ]
+        },
+        {
+          "id": "mercantil",
+          "label": "Envías bolívares a una cuenta de Mercantil Banco Venezuela",
+          "steps": [
+            { "id": "zinli-recarga", "label": "Recarga de saldo Zinli con tarjeta Visa o Mastercard", "percent": 3.75, "fixed": 0, "source": "zinli-faq", "optional": true, "enabled": true, "note": "Si el saldo te llega de otro usuario Zinli, ese envío es gratis según Zinli: desmarca este paso." },
+            { "id": "zinli-mercantil", "label": "Envío en bolívares a Mercantil por el Portal de Pagos Mercantil", "percent": 4, "fixed": 0, "source": "zinli-faq", "note": "Las fuentes no dicen a qué tasa convierte Zinli en este envío: escribe la que te muestre la app." }
+          ]
+        },
+        {
+          "id": "cajero",
+          "label": "Retiras efectivo en un cajero de la red Visa",
+          "steps": [
+            { "id": "zinli-recarga", "label": "Recarga de saldo Zinli con tarjeta Visa o Mastercard", "percent": 3.75, "fixed": 0, "source": "zinli-faq", "optional": true, "enabled": true, "note": "Si el saldo te llega de otro usuario Zinli, ese envío es gratis según Zinli: desmarca este paso." },
+            { "id": "zinli-cajero", "label": "Retiro en cajero con la tarjeta física", "percent": 5, "fixed": 0, "min": 1.5, "source": "zinli-faq", "note": "Zinli cobra 1,50 USD por debajo de 30 USD y 5 % por encima; la calculadora aplica el mayor de los dos." }
+          ]
+        },
+        {
+          "id": "tarjeta",
+          "label": "Envías dólares a una tarjeta de débito",
+          "steps": [
+            { "id": "zinli-recarga", "label": "Recarga de saldo Zinli con tarjeta Visa o Mastercard", "percent": 3.75, "fixed": 0, "source": "zinli-faq", "optional": true, "enabled": true, "note": "Si el saldo te llega de otro usuario Zinli, ese envío es gratis según Zinli: desmarca este paso." },
+            { "id": "zinli-tarjeta", "label": "Envío a una tarjeta de débito", "percent": 2.5, "fixed": 0, "min": 2, "source": "zinli-faq", "note": "Zinli cobra 2,5 % con un mínimo de 2 USD por envío." }
+          ]
         }
+      ],
+      "steps": [],
+      "facts": {
+        "fees": [
+          { "value": "Recarga con tarjeta: 3,75 % (por enlace de recarga, 3,75 % o un mínimo de 2,99 USD). Recarga con cripto: 4 % + 0,50 USD. De Zinli a Zinli: gratis.", "source": "zinli-faq" },
+          { "value": "Envío en bolívares a clientes de Mercantil Banco Venezuela: 4 %. Envío a tarjetas de débito: 2,5 % (mínimo 2 USD). Retiro en cajero: 1,50 USD por debajo de 30 USD y 5 % por encima.", "source": "zinli-faq" },
+          { "value": "Comisión por conversión de moneda: sin confirmar." }
+        ],
+        "limits": [
+          { "value": "Recepción: hasta 500 USD al mes con cédula y 1.000 USD al mes con pasaporte. Recargar por encima de esa capacidad cuesta 3 %. Los planes de 2.000 a 5.000 USD al mes solo aplican con pasaporte o cédula de Panamá.", "source": "zinli-faq" }
+        ],
+        "payout": { "value": "sin confirmar" },
+        "venezuela": [
+          { "value": "Zinli acepta la cédula venezolana para abrir la cuenta.", "source": "zinli-faq" },
+          { "value": "Retiro directo a un banco venezolano desde la app: sin confirmar (solo encontramos el envío en bolívares a clientes de Mercantil)." }
+        ]
       },
-      "notes": []
+      "notes": [
+        { "text": "Mantenimiento de la tarjeta: 0,99 USD al mes. La calculadora no lo incluye porque no depende de cada cobro.", "source": "zinli-faq" },
+        { "text": "Entre el 24 y el 26 de marzo de 2026 hubo denuncias de recargas debitadas y no acreditadas, cuentas bloqueadas y demoras de 7 a 15 días.", "source": "2001-zinli-marzo" }
+      ]
     },
     {
       "id": "airtm",
       "name": "Airtm directo",
-      "summary": "Tu cliente te paga directamente en Airtm y desde allí cambias el saldo a bolívares con otra persona.",
+      "summary": "Tu cliente te paga directamente en Airtm y desde allí retiras a bolívares con un cajero (persona que acepta tu solicitud), con los fondos en escrow hasta que ambos confirman.",
       "rateLabel": "Tasa que te ofrecen en Airtm (Bs por USD)",
+      "guides": [ "airtm-venezuela" ],
       "steps": [
         { "id": "airtm-recibir", "label": "Comisión de Airtm al recibir el pago", "percent": 0, "fixed": 0, "status": "sin confirmar" },
-        { "id": "airtm-retiro", "label": "Comisión de Airtm al retirar a bolívares", "percent": 0, "fixed": 0, "status": "sin confirmar" }
+        { "id": "airtm-cajero", "label": "Margen del cajero al retirar a bolívares en Airtm (de 1 a 5 % según Airtm)", "percent": 1, "fixed": 0, "source": "airtm-como-funciona", "note": "Airtm da un rango de 1 a 5 %; la calculadora parte de 1 %, el extremo bajo. Cambia el valor por el que te muestre Airtm antes de confirmar. Si la tasa que escribiste ya incluye ese margen, pon este paso en 0." },
+        { "id": "airtm-servicio", "label": "Tarifa de servicio y escrow de Airtm", "percent": 0, "fixed": 0, "status": "sin confirmar" }
       ],
       "facts": {
-        "fees": { "value": "sin confirmar" },
-        "limits": { "value": "sin confirmar" },
+        "fees": [
+          { "value": "Margen del cajero: de 1 % a 5 %. El total (tasa, comisión del cajero y tarifa de servicio y escrow de Airtm) se muestra antes de confirmar.", "source": "airtm-como-funciona" },
+          { "value": "Tarifa de servicio y escrow de Airtm y comisión al recibir el pago: sin confirmar." }
+        ],
+        "limits": [
+          { "value": "Venezuela: sin límite diario; recibir hasta 2.000 USD por semana y 4.000 USD por mes; retirar hasta 1.000 USD por semana y 3.000 USD por mes; Airtm recomienda un máximo de 300 USD por operación.", "source": "airtm-limites-ve" }
+        ],
         "payout": { "value": "sin confirmar" },
-        "venezuela": { "value": "Algunos dominios de Airtm aparecen bloqueados por proveedores de internet en Venezuela.", "source": "vesinfiltro-airtm" }
+        "venezuela": [
+          { "value": "Algunos dominios de Airtm aparecen bloqueados por proveedores de internet en Venezuela.", "source": "vesinfiltro-airtm" },
+          { "value": "Bloqueo por DNS o HTTP de airtm.com y airtm.io en CANTV, Movistar, Digitel, Netuno y Airtek.", "source": "vesinfiltro-csv" },
+          { "value": "El 7 de diciembre de 2026 airtm.com tenía 63,3 % de anomalías, por encima del umbral de bloqueo de 60 %.", "source": "cryptonews-airtm" },
+          { "value": "El 18 de diciembre de 2026 airtm.com tenía 57,1 % y airtm.io 46,9 %, por debajo del umbral. La cifra varía de un día a otro.", "source": "eldiario-bloqueos" }
+        ]
       },
-      "notes": []
+      "notes": [
+        { "text": "Envíos entre usuarios: tras 3 envíos o 400 USDC en el mes, Airtm cobra 1 % desde el cuarto envío.", "source": "airtm-envios" },
+        { "text": "Inactividad: Airtm puede cobrar 10 USD al mes tras 12 meses sin actividad.", "source": "airtm-terminos" },
+        { "text": "Reembolso de 20 % en pagos QR, máximo 5 USDC por usuario y por única vez, del 7 al 31 de diciembre de 2026.", "source": "airtm-qr-promo" }
+      ]
     }
   ]
 }

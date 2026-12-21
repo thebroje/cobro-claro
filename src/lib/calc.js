@@ -77,7 +77,8 @@ export function round2(x) {
 const valid = (n) => typeof n === 'number' && Number.isFinite(n);
 
 /**
- * steps: [{ label, percent, fixed, enabled? }] applied in order to the remaining USD.
+ * steps: [{ label, percent, fixed, min?, enabled? }] applied in order to the remaining USD.
+ * min (USD, optional): the fee is the larger of percent + fixed and this minimum.
  * A step with enabled === false (an optional step left off) charges nothing and is marked skipped.
  * userRate: bolívares per USD typed by the visitor. bcvRate: official rate or null.
  */
@@ -89,6 +90,9 @@ export function computeCashout({ amountUsd, steps = [], userRate, bcvRate = null
       return { ok: false, error: `La comisión porcentual de “${s.label}” debe estar entre 0 y 100.` };
     }
     if (!valid(s.fixed) || s.fixed < 0) return { ok: false, error: `La comisión fija de “${s.label}” no puede ser negativa.` };
+    if (s.min !== undefined && (!valid(s.min) || s.min < 0)) {
+      return { ok: false, error: `La comisión mínima de “${s.label}” no puede ser negativa.` };
+    }
   }
 
   const gross = round2(amountUsd);
@@ -96,6 +100,7 @@ export function computeCashout({ amountUsd, steps = [], userRate, bcvRate = null
   const outSteps = steps.map((s) => {
     const skipped = s.enabled === false;
     let fee = skipped ? 0 : round2((net * s.percent) / 100 + s.fixed);
+    if (!skipped && s.min !== undefined && fee < s.min) fee = round2(s.min);
     if (fee > net) fee = net;
     net = round2(net - fee);
     return { label: s.label, percent: s.percent, fixed: s.fixed, fee, net, skipped };

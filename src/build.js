@@ -9,7 +9,7 @@ import { renderPage } from './lib/layout.js';
 import { renderActivePrograms, renderReferrals, validateReferrals } from './lib/referrals.js';
 import { resolveRoutes } from './lib/routes.js';
 import { resolveSiteVerification } from './lib/verification.js';
-import { calculator, comparison, guideList, historyChart, historyTable, payoutsTable, rateCard } from './lib/widgets.js';
+import { calculator, comparison, faqJsonLd, faqSection, guideList, historyChart, historyTable, payoutsTable, rateCard, validateFaq } from './lib/widgets.js';
 
 const DEFAULT_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -67,6 +67,13 @@ export function build({
   const routes = resolveRoutes(routesData);
   const pagesMeta = readJson(join(root, 'content', 'pages.json'));
   const guides = readJson(join(root, 'content', 'guides.json'));
+  // A FAQ needs its visible block: the JSON-LD must never describe text the page does not show.
+  const guideFragments = guides.map((g) => {
+    validateFaq(g.faq, g.file);
+    const fragment = readFileSync(join(root, 'content', 'guides', g.file), 'utf8');
+    if (g.faq?.length && !fragment.includes('{{faq}}')) throw new Error(`${g.file}: has faq entries but no {{faq}} token`);
+    return fragment;
+  });
   const today = caracasDate(now);
   const referralsHtml = renderReferrals(referrals, { base });
 
@@ -76,7 +83,7 @@ export function build({
     calculator: calculator({ latest, routes }),
     history_table: historyTable(history),
     history_chart: historyChart(history),
-    comparison: comparison({ data: routesData, verified, base }),
+    comparison: comparison({ data: routesData, verified, base, guides }),
     payouts: payoutsTable({ data: routesData, verified }),
     referrals: referralsHtml,
     referrals_status: renderActivePrograms(referrals) + (referralsHtml ? '\n' + referralsHtml : ''),
@@ -100,9 +107,9 @@ export function build({
     pages.push({ path: meta.path, file: outFile, noindex: Boolean(meta.noindex), lastmod: meta.dynamic ? rateLastmod : site.contentDate });
   }
 
-  for (const g of guides) {
+  for (const [i, g] of guides.entries()) {
     const path = `guias/${g.slug}/`;
-    const fragment = fillTokens(readFileSync(join(root, 'content', 'guides', g.file), 'utf8'), tokens, g.file);
+    const fragment = fillTokens(guideFragments[i], { ...tokens, faq: faqSection(g.faq) }, g.file);
     const body = `<article>
 <h1>${escapeHtml(g.title)}</h1>
 <p class="meta">Publicada: ${timeTag(g.datePublished)} · Actualizada: ${timeTag(g.dateModified)} · Por ${escapeHtml(site.name)}</p>
@@ -121,7 +128,8 @@ ${fragment}
       publisher: { '@type': 'Organization', name: site.name, url: base_url },
     };
     const page = { path, title: g.title, description: g.description, ogType: 'article' };
-    writeOut(outDir, path + 'index.html', renderPage({ site, baseUrl: base_url, base, page, body, extraJsonLd: [article] }));
+    const extraJsonLd = g.faq?.length ? [article, faqJsonLd(g.faq)] : [article];
+    writeOut(outDir, path + 'index.html', renderPage({ site, baseUrl: base_url, base, page, body, extraJsonLd }));
     pages.push({ path, file: path + 'index.html', noindex: false, lastmod: g.dateModified });
   }
 

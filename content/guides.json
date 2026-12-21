@@ -14,5 +14,105 @@
     "description": "Qué es la tasa oficial del Banco Central de Venezuela, cómo se calcula según el propio BCV, qué significa la fecha valor y cómo usarla como referencia.",
     "datePublished": "2026-12-21",
     "dateModified": "2026-12-21"
+  },
+  {
+    "slug": "zinli-venezuela",
+    "file": "zinli-venezuela.html",
+    "title": "Zinli en Venezuela: requisitos, comisiones y límites (2026)",
+    "description": "Quién opera Zinli, qué piden para abrir la cuenta, cómo se recarga y se retira, sus comisiones y el tope de 500 USD al mes con cédula, con fuentes y fechas.",
+    "datePublished": "2026-12-21",
+    "dateModified": "2026-12-21",
+    "faq": [
+      {
+        "q": "¿Qué cédula sirve para abrir una cuenta Zinli?",
+        "a": "La cédula venezolana o la panameña. Con cualquier otra nacionalidad se usa el pasaporte, y el documento debe estar vigente.",
+        "source": {
+          "label": "Zinli: preguntas frecuentes",
+          "url": "https://www.zinli.com/preguntas-frecuentes"
+        }
+      },
+      {
+        "q": "¿Cuánto puedo recibir al mes en Zinli?",
+        "a": "Hasta 500 USD al mes con cédula y 1.000 USD al mes con pasaporte. Con cédula venezolana, las suscripciones no amplían ese tope.",
+        "source": {
+          "label": "Zinli: preguntas frecuentes",
+          "url": "https://www.zinli.com/preguntas-frecuentes"
+        }
+      },
+      {
+        "q": "¿Zinli cobra mantenimiento?",
+        "a": "Sí: 0,99 USD al mes por la tarjeta.",
+        "source": {
+          "label": "Zinli: preguntas frecuentes",
+          "url": "https://www.zinli.com/preguntas-frecuentes"
+        }
+      },
+      {
+        "q": "¿Puedo retirar de Zinli a mi banco venezolano?",
+        "a": "Zinli permite enviar bolívares a clientes de Mercantil Banco Venezuela por el Portal de Pagos Mercantil, con una comisión de 4 %. No encontramos un retiro directo a otros bancos venezolanos desde la app.",
+        "source": {
+          "label": "Zinli: preguntas frecuentes",
+          "url": "https://www.zinli.com/preguntas-frecuentes"
+        }
+      },
+      {
+        "q": "¿Por qué Zinli bloqueó mi cuenta?",
+        "a": "Zinli aplica un «bloqueo preventivo» cuando detecta transacciones inusuales. Revisa tu correo y escribe al WhatsApp de soporte, en la opción «Bloqueo Preventivo».",
+        "source": {
+          "label": "Zinli: preguntas frecuentes",
+          "url": "https://www.zinli.com/preguntas-frecuentes"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "airtm-venezuela",
+    "file": "airtm-venezuela.html",
+    "title": "Airtm en Venezuela: cómo funciona, comisiones y límites (2026)",
+    "description": "Cómo funciona Airtm con cajeros y escrow, la Cuenta Virtual USA para PayPal, sus comisiones y límites para Venezuela, los bloqueos de 2026 y las promociones vigentes.",
+    "datePublished": "2026-12-21",
+    "dateModified": "2026-12-21",
+    "faq": [
+      {
+        "q": "¿Qué necesito para verificar mi cuenta Airtm en Venezuela?",
+        "a": "Un documento vigente (cédula, pasaporte o licencia) y una selfie, más preguntas sobre tu situación laboral, la fuente de tus fondos y el uso que le darás a la cuenta.",
+        "source": {
+          "label": "Centro de ayuda de Airtm, artículo 47000232324",
+          "url": "https://help.airtm.com/es-LA/support/solutions/articles/47000232324"
+        }
+      },
+      {
+        "q": "¿Cuánto cobra Airtm por agregar o retirar fondos?",
+        "a": "No hay una tabla fija. El total combina la tasa base, la comisión del cajero y la tarifa de servicio y escrow de Airtm, y se muestra antes de confirmar.",
+        "source": {
+          "label": "Centro de ayuda de Airtm, artículo 47001186315",
+          "url": "https://help.airtm.com/es-LA/support/solutions/articles/47001186315"
+        }
+      },
+      {
+        "q": "¿Cuáles son los límites de Airtm en Venezuela?",
+        "a": "Puedes recibir hasta 2.000 USD por semana y 4.000 USD por mes, y retirar hasta 1.000 USD por semana y 3.000 USD por mes. No hay límite diario.",
+        "source": {
+          "label": "Centro de ayuda de Airtm, artículo 47001198089",
+          "url": "https://help.airtm.com/es-LA/support/solutions/articles/47001198089"
+        }
+      },
+      {
+        "q": "¿Puedo recibir pagos de PayPal en Airtm?",
+        "a": "Sí, a través de la Cuenta Virtual USA. Para Venezuela, Airtm cobra 0,70 USDC más 0,50 % por cada depósito por ACH o Wire.",
+        "source": {
+          "label": "Centro de ayuda de Airtm, artículo 47001265604",
+          "url": "https://help.airtm.com/es-LA/support/solutions/articles/47001265604"
+        }
+      },
+      {
+        "q": "¿Qué hago si el cajero no me paga?",
+        "a": "Si la otra parte no confirma en 2 horas, se activa la mediación de Airtm. Envía tus pruebas por el chat de la transacción. La mediación se resuelve en minutos y, en casos complejos, en hasta 24 horas.",
+        "source": {
+          "label": "Centro de ayuda de Airtm, artículo 47001185431",
+          "url": "https://help.airtm.com/es-LA/support/solutions/articles/47001185431"
+        }
+      }
+    ]
   }
 ]

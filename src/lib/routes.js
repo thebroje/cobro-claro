@@ -39,6 +39,12 @@ function resolveStep(step, data, where) {
     optional: Boolean(step.optional),
     enabled: step.optional ? step.enabled === true : true,
   };
+  if (step.min !== undefined) {
+    if (typeof step.min !== 'number' || !Number.isFinite(step.min) || step.min < 0) {
+      throw new Error(`routes.json: invalid min in ${where}/${step.id}`);
+    }
+    out.min = step.min;
+  }
   if (note) out.note = note;
   return out;
 }

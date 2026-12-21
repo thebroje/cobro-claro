@@ -119,7 +119,7 @@ test('CLI: GOOGLE_SITE_VERIFICATION renders the tag on the home page only', (t) 
   const out = join(tempDir(t), 'dist');
   const r = cli(['--out', out], { GOOGLE_SITE_VERIFICATION: OTHER });
   assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stdout, /^built 11 pages for /);
+  assert.match(r.stdout, /^built 13 pages for /);
   const counts = tagsByFile(out);
   for (const [file, n] of Object.entries(counts)) assert.equal(n, file === 'index.html' ? 1 : 0, file);
 });
