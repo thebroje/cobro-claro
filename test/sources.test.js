@@ -153,13 +153,29 @@ function serve(t, handler) {
 test('node transport: size cap and deadline on a real socket', async (t) => {
   const base = await serve(t, (req, res) => {
     if (req.url === '/big') { res.writeHead(200); res.end(Buffer.alloc(4096, 98)); return; }
-    if (req.url === '/hang') { res.writeHead(200); res.write('x'); return; }
+    if (req.url === '/trickle') {
+      // Never idle and never finished: one byte every 20 ms until the client gives up.
+      res.writeHead(200);
+      res.write('x');
+      const timer = setInterval(() => res.write('x'), 20);
+      res.on('close', () => clearInterval(timer));
+      return;
+    }
     res.writeHead(200); res.end('fine');
   });
-  const getText = createGetText({ maxBytes: 1024, deadlineMs: 150 });
-  assert.equal(await getText(base + '/ok'), 'fine');
-  await assert.rejects(getText(base + '/big'), (err) => err.code === 'ETOOLARGE');
-  await assert.rejects(getText(base + '/hang'), (err) => err.code === 'EDEADLINE');
+  // Size cap: a deadline far above any scheduling delay, so only the cap can reject.
+  const capped = createGetText({ maxBytes: 1024, deadlineMs: 10_000 });
+  assert.equal(await capped(base + '/ok'), 'fine');
+  await assert.rejects(capped(base + '/big'), (err) => err.code === 'ETOOLARGE');
+  // Total deadline: the socket keeps receiving data and the idle timeout is 60 s, so only a
+  // total (not idle) deadline can stop this request.
+  const deadlineMs = 300;
+  const bounded = createGetText({ maxBytes: 1024 * 1024, deadlineMs, socketTimeoutMs: 60_000 });
+  const started = Date.now();
+  await assert.rejects(bounded(base + '/trickle'), (err) => err.code === 'EDEADLINE');
+  const elapsed = Date.now() - started;
+  assert.ok(elapsed >= deadlineMs - 5, `rejected after ${elapsed} ms, before the ${deadlineMs} ms deadline`);
+  assert.ok(elapsed < 10_000, `deadline fired only after ${elapsed} ms`);
 });
 
 test('an expired BCV certificate falls back to dolarapi in the pipeline', async (t) => {

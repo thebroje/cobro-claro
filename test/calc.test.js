@@ -25,8 +25,8 @@ const cases = {
     bolivares: 481580, effective: 963.16, atBcv: 473701.4, diffBs: 7878.6, diffRate: 15.76, diffPct: 1.66,
   },
   payoneer: {
-    amount: 250, rate: 900, fees: [[1, 0], [2, 3], [0, 0]],
-    fee: [2.5, 7.95, 0], net: [247.5, 239.55, 239.55],
+    amount: 250, rate: 900, fees: [[1, 0], [2, 3], [0, 0], [0, 0]],
+    fee: [2.5, 7.95, 0, 0], net: [247.5, 239.55, 239.55, 239.55],
     bolivares: 215595, effective: 862.38, atBcv: 236850.7, diffBs: -21255.7, diffRate: -85.02, diffPct: -8.97,
   },
   zinli: {
@@ -41,7 +41,7 @@ const cases = {
   },
 };
 
-// Sourced defaults (research 03 and 05), USD 100 at a typed rate of 1000 Bs per USD, optional
+// Sourced defaults (research 03, 05 and 07), USD 100 at a typed rate of 1000 Bs per USD, optional
 // steps at their default state (PayPal FX off, Zinli card top-up on).
 const defaults = {
   'paypal-airtm/directo': { net: 92.2, bs: 92200, eff: 922, diffRate: -25.4, diffPct: -2.68 },
@@ -50,9 +50,9 @@ const defaults = {
   'contra-binance/contra-gratis': { net: 98, bs: 98000, eff: 980, diffRate: 32.6, diffPct: 3.44 },
   'contra-binance/contra-pro': { net: 99, bs: 99000, eff: 990, diffRate: 42.6, diffPct: 4.5 },
   'contra-binance/deel': { net: 98.5, bs: 98500, eff: 985, diffRate: 37.6, diffPct: 3.97 },
-  'payoneer/directo': { net: 100, bs: 100000, eff: 1000, diffRate: 52.6, diffPct: 5.55 },
-  'payoneer/contra': { net: 97, bs: 97000, eff: 970, diffRate: 22.6, diffPct: 2.39 },
-  'payoneer/deel': { net: 99, bs: 99000, eff: 990, diffRate: 42.6, diffPct: 4.5 },
+  'payoneer/directo': { net: 94.09, bs: 94090, eff: 940.9, diffRate: -6.5, diffPct: -0.69 },
+  'payoneer/contra': { net: 92.19, bs: 92190, eff: 921.9, diffRate: -25.5, diffPct: -2.69 },
+  'payoneer/deel': { net: 94.09, bs: 94090, eff: 940.9, diffRate: -6.5, diffPct: -0.69 },
   'zinli/zinli-a-zinli': { net: 96.25, bs: 96250, eff: 962.5, diffRate: 15.1, diffPct: 1.59 },
   'zinli/mercantil': { net: 92.4, bs: 92400, eff: 924, diffRate: -23.4, diffPct: -2.47 },
   'zinli/cajero': { net: 91.44, bs: 91440, eff: 914.4, diffRate: -33, diffPct: -3.48 },

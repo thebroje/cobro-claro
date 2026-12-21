@@ -122,12 +122,12 @@ test('a guide with FAQ entries but no {{faq}} token fails the build before writi
   assert.throws(() => build({ root, outDir: join(root, 'dist'), baseUrl: BASE, now: new Date('2026-12-21T16:00:00Z') }), /zinli-venezuela\.html: .*\{\{faq\}\}/);
 });
 
-test('sitemap lists the 12 indexable pages including both new guides; the build writes 13 pages', (t) => {
+test('sitemap lists the 14 indexable pages including both new guides; the build writes 15 pages', (t) => {
   const { result, read } = doBuild(t);
-  assert.equal(result.pages.length, 13);
+  assert.equal(result.pages.length, 15); // 13 before T21 added the PayPal and Payoneer guides
   const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 12);
-  assert.equal(new Set(locs).size, 12);
+  assert.equal(locs.length, 14);
+  assert.equal(new Set(locs).size, 14);
   for (const path of Object.keys(NEW)) assert.ok(locs.includes(BASE + path), path);
   assert.ok(!locs.some((l) => l.endsWith('404.html')));
   assert.match(read('sitemap.xml'), /<loc>https:\/\/thebroje\.github\.io\/cobro-claro\/guias\/zinli-venezuela\/<\/loc><lastmod>2026-12-21<\/lastmod>/);

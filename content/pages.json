@@ -33,13 +33,13 @@
     "path": "comparar/",
     "file": "comparar.html",
     "title": "Comparar rutas para cobrar en dólares desde Venezuela",
-    "description": "PayPal → Airtm, Contra (USDC) → Binance P2P, Payoneer, Zinli y Airtm: comisiones, límites y tiempos con fuente y fecha; lo no confirmado se indica."
+    "description": "PayPal → Airtm, Contra (USDC) → Binance P2P, Payoneer → Airtm, Zinli y Airtm: comisiones, límites y tiempos con fuente y fecha; lo no confirmado se indica."
   },
   {
     "path": "guias/",
     "file": "guias.html",
     "title": "Guías para cobrar en dólares desde Venezuela",
-    "description": "Guías con fuentes y fechas: cómo cobrar en dólares desde Venezuela, qué es la tasa BCV, y requisitos, comisiones y límites de Zinli y Airtm en Venezuela."
+    "description": "Guías con fuentes y fechas: cómo cobrar en dólares desde Venezuela, qué es la tasa BCV, y requisitos, comisiones y límites de Zinli, Airtm, PayPal y Payoneer en Venezuela."
   },
   {
     "path": "metodologia/",

@@ -114,5 +114,105 @@
         }
       }
     ]
+  },
+  {
+    "slug": "paypal-venezuela",
+    "file": "paypal-venezuela.html",
+    "title": "PayPal en Venezuela: comisiones, límites y cómo sacar tu saldo (2026)",
+    "description": "Qué publica PayPal para Venezuela: cuentas, la comisión de 5,40 % + 0,30 USD y sus tramos, conversión de moneda, retiros, retenciones, disputas y soporte, con fuentes y fechas.",
+    "datePublished": "2026-12-21",
+    "dateModified": "2026-12-21",
+    "faq": [
+      {
+        "q": "¿Se puede usar PayPal en Venezuela?",
+        "a": "PayPal incluye a Venezuela en sus tablas de comisiones, y su servicio Payouts la lista con «Send, receive, and withdraw». No pudimos leer la lista oficial de países de residencia, así que eso queda sin confirmar.",
+        "source": {
+          "label": "PayPal Developer: países y funciones de Payouts",
+          "url": "https://developer.paypal.com/payouts/supported-features"
+        }
+      },
+      {
+        "q": "¿Cuánto cobra PayPal por recibir un pago de un cliente?",
+        "a": "5,40 % + 0,30 USD por cada cobro comercial recibido en USD, y menos si el mes anterior recibiste más de 3.000 USD. Un pago personal no tiene comisión de recepción si no hay conversión de moneda.",
+        "source": {
+          "label": "PayPal: comisiones para empresas (Venezuela)",
+          "url": "https://www.paypal.com/ve/business/paypal-business-fees"
+        }
+      },
+      {
+        "q": "¿Puedo retirar de PayPal a un banco venezolano?",
+        "a": "PayPal no lo confirma en ninguna página: dice que las opciones de retiro dependen del país y se ven al iniciar sesión. La salida que sí aparece en su tabla es una cuenta bancaria en EE. UU., sin comisión si no hay conversión de moneda.",
+        "source": {
+          "label": "PayPal: comisiones para particulares (Venezuela)",
+          "url": "https://www.paypal.com/ve/digital-wallet/paypal-consumer-fees"
+        }
+      },
+      {
+        "q": "¿Por qué PayPal limita una cuenta y cómo se libera?",
+        "a": "Según sus condiciones de uso, PayPal puede limitar una cuenta por sospecha de uso no autorizado, actividad restringida, desempeño de vendedor de alto riesgo o una exigencia legal. Para levantar la limitación, su ayuda indica entrar al Centro de resoluciones y enviar los documentos que pida.",
+        "source": {
+          "label": "Ayuda de PayPal: eliminar una limitación de la cuenta",
+          "url": "https://www.paypal.com/ve/cshelp/article/%C2%BFc%C3%B3mo-hago-para-eliminar-una-limitaci%C3%B3n-de-mi-cuenta-help535"
+        }
+      },
+      {
+        "q": "¿Qué pasa si un cliente abre una disputa o un contracargo?",
+        "a": "Si un pago se reembolsa o se invalida, respondes por el monto completo más las comisiones. En Venezuela, la comisión por controversia estándar es de 8,00 USD. La Protección al Vendedor depende de que tengas pruebas de envío o entrega.",
+        "source": {
+          "label": "PayPal: comisiones para empresas (Venezuela)",
+          "url": "https://www.paypal.com/ve/business/paypal-business-fees"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "payoneer-venezuela",
+    "file": "payoneer-venezuela.html",
+    "title": "Payoneer en Venezuela: requisitos, comisiones y cómo retirar (2026)",
+    "description": "Qué publica Payoneer sobre Venezuela, qué pide para aprobar la cuenta, sus comisiones y la cuota anual de 29,95 USD, qué plataformas pagan a Payoneer y cómo sacar el dinero.",
+    "datePublished": "2026-12-21",
+    "dateModified": "2026-12-21",
+    "faq": [
+      {
+        "q": "¿Payoneer funciona en Venezuela?",
+        "a": "Payoneer no publica una lista oficial de países. Su tabla de cuota anual incluye a Venezuela y Upwork ofrece Payoneer a quien vive fuera de EE. UU. y la India, pero eso no confirma que acepte el registro desde Venezuela: sin confirmar.",
+        "source": {
+          "label": "Centro de ayuda de Payoneer: cuota anual de la cuenta",
+          "url": "https://payoneer.custhelp.com/app/answers/detail/a_id/43738/~/annual-account-fee"
+        }
+      },
+      {
+        "q": "¿Qué documentos pide Payoneer?",
+        "a": "Un documento de identidad vigente con tu nombre tal como aparece en él, tu dirección residencial completa (sin apartado postal), un teléfono móvil y los datos de una cuenta bancaria a tu nombre.",
+        "source": {
+          "label": "Centro de ayuda de Payoneer: registro",
+          "url": "https://payoneer.custhelp.com/app/answers/detail/a_id/30809/"
+        }
+      },
+      {
+        "q": "¿Cuánto cobra Payoneer por recibir?",
+        "a": "Recibir de otro cliente Payoneer es gratis. En una cuenta receptora en moneda no local cuesta 1 %, con un mínimo de 1 USD, y por ACH de EE. UU., 1 %. Si el pagador usa tarjeta, hasta 3,99 % + 0,49 USD.",
+        "source": {
+          "label": "Payoneer: precios",
+          "url": "https://www.payoneer.com/pricing/"
+        }
+      },
+      {
+        "q": "¿Qué plataformas pagan a Payoneer?",
+        "a": "Upwork, Contra, Deel y Fiverr la listan entre sus métodos de retiro. En Upwork se activa en unos 3 días y los pagos llegan en unas 24 horas.",
+        "source": {
+          "label": "Ayuda de Upwork: retirar con Payoneer",
+          "url": "https://support.upwork.com/hc/en-us/articles/211063988-How-to-use-Payoneer-to-withdraw-your-earnings"
+        }
+      },
+      {
+        "q": "¿Cómo saco el dinero de Payoneer desde Venezuela?",
+        "a": "No encontramos un retiro a bancos venezolanos. La conexión directa de Payoneer con Airtm está habilitada para Venezuela y cuesta 4 %, con un mínimo de 1 USD, hasta 5.000 USD por transacción y 10.000 USD al mes.",
+        "source": {
+          "label": "Payoneer: alianza con Airtm",
+          "url": "https://pages.payoneer.com/es/partner/airtm/"
+        }
+      }
+    ]
   }
 ]

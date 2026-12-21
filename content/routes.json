@@ -17,7 +17,14 @@
     "cryptonews-airtm": { "label": "Cryptonews, fuente secundaria (medición de Espacio Público)", "url": "https://cryptonews.net/es/news/market/33878662/", "date": "2026-12-10" },
     "eldiario-bloqueos": { "label": "El Diario, fuente secundaria (medición de Espacio Público)", "url": "https://eldiario.com/2026/12/18/sitios-web-bloqueados-venezuela/", "date": "2026-12-18" },
     "vesinfiltro-csv": { "label": "VE sin Filtro: datos de bloqueos, fuente secundaria", "url": "https://bloqueos.vesinfiltro.org/static/blocking-data-2026-10-30.csv", "date": "2026-10-30" },
-    "2001-zinli-marzo": { "label": "2001online, fuente secundaria", "url": "https://2001online.com/servicios/reportan-retencion-de-fondos-en-cuentas-zinli-en-venezuela-esto-es-lo-que-se-sabe-20263261300", "date": "2026-03-26" }
+    "2001-zinli-marzo": { "label": "2001online, fuente secundaria", "url": "https://2001online.com/servicios/reportan-retencion-de-fondos-en-cuentas-zinli-en-venezuela-esto-es-lo-que-se-sabe-20263261300", "date": "2026-03-26" },
+    "paypal-negocio-ve": { "label": "PayPal: comisiones para empresas (Venezuela)", "url": "https://www.paypal.com/ve/business/paypal-business-fees", "date": "2026-10-28" },
+    "paypal-personal-ve": { "label": "PayPal: comisiones para particulares (Venezuela)", "url": "https://www.paypal.com/ve/digital-wallet/paypal-consumer-fees", "date": "2026-10-28" },
+    "paypal-payouts": { "label": "PayPal Developer: países y funciones de Payouts", "url": "https://developer.paypal.com/payouts/supported-features", "date": "2026-11-20" },
+    "payoneer-precios": { "label": "Payoneer: precios (“Last updated 1 January 2026”)", "url": "https://www.payoneer.com/pricing/", "date": "2026-01-01" },
+    "payoneer-cuota-anual": { "label": "Centro de ayuda de Payoneer: cuota anual de la cuenta (vigente para Venezuela desde el 23/02/2026)", "url": "https://payoneer.custhelp.com/app/answers/detail/a_id/43738/~/annual-account-fee", "date": "2026-02-23" },
+    "payoneer-airtm": { "label": "Payoneer: alianza con Airtm", "url": "https://pages.payoneer.com/es/partner/airtm/", "date": null },
+    "contra-payouts": { "label": "Ayuda de Contra: payouts", "url": "https://help.contra.com/en/articles/10008642-payouts", "date": "2026-03-13" }
   },
   "payouts": [
     {
@@ -48,7 +55,7 @@
       "summary": "Recibes el pago en PayPal (directo de tu cliente o como retiro desde Contra o Deel), lo retiras a tu Cuenta Virtual USA de Airtm y desde Airtm lo cambias a bolívares con un cajero.",
       "rateLabel": "Tasa que te ofrecen en Airtm (Bs por USD)",
       "variantLabel": "Origen del pago",
-      "guides": [ "airtm-venezuela" ],
+      "guides": [ "paypal-venezuela", "airtm-venezuela" ],
       "variants": [
         {
           "id": "directo",
@@ -84,6 +91,8 @@
       "facts": {
         "fees": [
           { "value": "PayPal al recibir: 5,40 % + 0,30 USD, más 3,5 % si hay conversión de moneda.", "source": "vivir-paypal" },
+          { "value": "Tabla oficial de PayPal para Venezuela: cobro comercial de 5,40 % + 0,30 USD si se recibe en USD, para pagos nacionales e internacionales.", "source": "paypal-negocio-ve" },
+          { "value": "Tabla oficial de PayPal: retirar a una cuenta bancaria en EE. UU. no tiene comisión si no hay conversión de moneda. PayPal no publica si acepta la Cuenta Virtual USA de Airtm como esa cuenta.", "source": "paypal-personal-ve" },
           { "value": "Retiro de Contra a PayPal: 2 %.", "source": "contra-retiros" },
           { "value": "Retiro de Deel a PayPal: 2,5 %.", "source": "deel-retiros" },
           { "value": "Cuenta Virtual USA de Airtm para Venezuela: 0,70 USDC + 0,50 % por ACH o Wire, sin costo de apertura ni de mantenimiento.", "source": "airtm-cv-ve" },
@@ -96,11 +105,15 @@
         ],
         "payout": { "value": "Cuenta Virtual USA: de 1 a 5 días hábiles.", "source": "airtm-cv-ve" },
         "venezuela": [
+          { "value": "PayPal Payouts lista a Venezuela con «Send, receive, and withdraw» (enviar, recibir y retirar).", "source": "paypal-payouts" },
+          { "value": "Retiro de PayPal a un banco venezolano o a una tarjeta: sin confirmar. PayPal dice que las opciones de retiro dependen del país." },
           { "value": "Venezuela puede usar la Cuenta Virtual USA si cumple los criterios de Airtm.", "source": "airtm-cv-acceso" },
           { "value": "Algunos dominios de Airtm aparecen bloqueados por proveedores de internet en Venezuela.", "source": "vesinfiltro-airtm" }
         ]
       },
       "notes": [
+        { "text": "La comisión de PayPal por cobro comercial baja según el volumen del mes anterior: 5,40 % de 0,01 a 3.000 USD; 4,90 % de 3.000,01 a 10.000 USD; 4,70 % de 10.000,01 a 100.000 USD; 4,40 % por encima de 100.000 USD. La calculadora parte de 5,40 %: cámbialo si tu volumen es mayor.", "source": "paypal-negocio-ve" },
+        { "text": "Conversión de moneda en PayPal: 3,5 % al convertir saldo, transferencias o pagos recibidos, y 4,5 % al enviar pagos o recibir reembolsos. La calculadora solo incluye el paso de 3,5 %, desmarcado.", "source": "paypal-personal-ve" },
         {
           "text": "Promoción “Cuenta Virtual USA” por invitación (Airtm, Venezuela): terminó el 23 de octubre de 2026 (2026-10-23) y ya no está disponible. Las promociones cambian: revisa en la app de Airtm las que haya hoy.",
           "source": { "label": "Centro de ayuda de Airtm (artículo 47001303011)", "url": "https://help.airtm.com/", "date": null }
@@ -149,33 +162,68 @@
     },
     {
       "id": "payoneer",
-      "name": "Payoneer",
-      "summary": "Recibes el pago en Payoneer (directo de tu cliente o como retiro desde Contra o Deel) y luego conviertes el saldo a bolívares por la vía que tengas disponible.",
-      "rateLabel": "Tasa que te ofrecen al convertir (Bs por USD)",
+      "name": "Payoneer → Airtm",
+      "summary": "Recibes el pago en Payoneer (directo de tu cliente o como retiro desde Contra o Deel), lo pasas a Airtm por la conexión directa que publica Payoneer y desde Airtm lo cambias a bolívares con un cajero. No encontramos un retiro de Payoneer a bancos venezolanos.",
+      "rateLabel": "Tasa que te ofrecen en Airtm (Bs por USD)",
       "variantLabel": "Origen del pago",
+      "guides": [ "payoneer-venezuela", "airtm-venezuela" ],
       "variants": [
-        { "id": "directo", "label": "Tu cliente te paga en Payoneer", "steps": [ { "id": "payoneer-recibir", "label": "Comisión de Payoneer al recibir el pago", "percent": 0, "fixed": 0, "status": "sin confirmar" } ] },
-        { "id": "contra", "label": "Retiro desde Contra a Payoneer", "steps": [ { "id": "contra-retiro", "label": "Retiro de Contra a Payoneer (tope de 3 USD)", "payout": "contra-payoneer" } ] },
-        { "id": "deel", "label": "Retiro desde Deel a Payoneer", "steps": [ { "id": "deel-retiro", "label": "Retiro de Deel a Payoneer", "payout": "deel-payoneer" } ] }
+        {
+          "id": "directo",
+          "label": "Tu cliente te paga en Payoneer",
+          "steps": [
+            { "id": "payoneer-recibir", "label": "Comisión de Payoneer al recibir en una cuenta receptora en USD (moneda no local o ACH de EE. UU.)", "percent": 1, "fixed": 0, "min": 1, "source": "payoneer-precios", "note": "Payoneer cobra 1 % (mínimo de 1 USD) al recibir en una moneda que no es la local y 1 % por ACH de EE. UU. Si te paga otro cliente Payoneer es gratis: pon este paso en 0. Si tu cliente paga con tarjeta, Payoneer cobra hasta 3,99 % + 0,49 USD." }
+          ]
+        },
+        {
+          "id": "contra",
+          "label": "Retiro desde Contra a Payoneer",
+          "steps": [
+            { "id": "contra-retiro", "label": "Retiro de Contra a Payoneer (tope de 3 USD)", "payout": "contra-payoneer" },
+            { "id": "payoneer-recibir-retiro", "label": "Comisión de Payoneer al recibir el retiro de la plataforma (Payoneer dice que varía según la plataforma)", "percent": 0, "fixed": 0, "status": "sin confirmar" }
+          ]
+        },
+        {
+          "id": "deel",
+          "label": "Retiro desde Deel a Payoneer",
+          "steps": [
+            { "id": "deel-retiro", "label": "Retiro de Deel a Payoneer", "payout": "deel-payoneer" },
+            { "id": "payoneer-recibir-retiro", "label": "Comisión de Payoneer al recibir el retiro de la plataforma (Payoneer dice que varía según la plataforma)", "percent": 0, "fixed": 0, "status": "sin confirmar" }
+          ]
+        }
       ],
       "steps": [
-        { "id": "payoneer-retiro", "label": "Comisión al retirar o transferir el saldo", "percent": 0, "fixed": 0, "status": "sin confirmar" },
-        { "id": "payoneer-cambio", "label": "Comisión de la plataforma donde cambias a bolívares", "percent": 0, "fixed": 0, "status": "sin confirmar" }
+        { "id": "payoneer-airtm", "label": "Transferencia de Payoneer a Airtm (conexión directa)", "percent": 4, "fixed": 0, "min": 1, "source": "payoneer-airtm", "note": "Payoneer cobra 4 % con un mínimo de 1 USD, hasta 5.000 USD por transacción y 10.000 USD al mes." },
+        { "id": "airtm-cajero", "label": "Margen del cajero al retirar a bolívares en Airtm (de 1 a 5 % según Airtm)", "percent": 1, "fixed": 0, "source": "airtm-como-funciona", "note": "Airtm da un rango de 1 a 5 %; la calculadora parte de 1 %, el extremo bajo. Cambia el valor por el que te muestre Airtm antes de confirmar. Si la tasa que escribiste ya incluye ese margen, pon este paso en 0." },
+        { "id": "airtm-servicio", "label": "Tarifa de servicio y escrow de Airtm", "percent": 0, "fixed": 0, "status": "sin confirmar" }
       ],
       "facts": {
         "fees": [
+          { "value": "Recibir: gratis desde otro cliente Payoneer o en una cuenta receptora en moneda local; 1 % (mínimo de 1 USD) en moneda no local; 1 % por ACH de EE. UU.; hasta 3,99 % + 0,49 USD si el pagador usa tarjeta; desde plataformas, varía según la plataforma.", "source": "payoneer-precios" },
+          { "value": "Transferencia directa de Payoneer a Airtm (Venezuela habilitada): 4 %, con un mínimo de 1 USD.", "source": "payoneer-airtm" },
+          { "value": "Mover dinero entre tus saldos de Payoneer: 0,50 %.", "source": "payoneer-precios" },
           { "value": "Retiro de Contra a Payoneer: hasta 3 USD (tope).", "source": "contra-retiros" },
           { "value": "Retiro de Deel a Payoneer: 1 %.", "source": "deel-retiros" },
-          { "value": "Comisiones de Payoneer al recibir, retirar o transferir: sin confirmar." }
+          { "value": "Margen del cajero al retirar a bolívares en Airtm: de 1 % a 5 %.", "source": "airtm-como-funciona" },
+          { "value": "Retiro de Payoneer a un banco venezolano, comisión de Payoneer al recibir un retiro de Contra o Deel y tarifa de servicio y escrow de Airtm: sin confirmar." }
         ],
-        "limits": { "value": "sin confirmar" },
-        "payout": { "value": "sin confirmar" },
-        "venezuela": {
-          "value": "Payoneer no publica condiciones específicas para Venezuela, según Vivir de Freelance.",
-          "source": { "label": "Vivir de Freelance", "url": "https://vivirdefreelance.com/en/payoneer-en-venezuela", "date": "2026-10-22" }
-        }
+        "limits": [
+          { "value": "Payoneer → Airtm: hasta 5.000 USD por transacción y 10.000 USD al mes.", "source": "payoneer-airtm" },
+          { "value": "Airtm en Venezuela: recibir hasta 2.000 USD por semana y 4.000 USD por mes; retirar hasta 1.000 USD por semana y 3.000 USD por mes.", "source": "airtm-limites-ve" }
+        ],
+        "payout": [
+          { "value": "Retiro de Contra a Payoneer: 4 días hábiles en el modo estándar y 30 minutos en el rápido.", "source": "contra-payouts" },
+          { "value": "Transferencia de Payoneer a Airtm: sin confirmar." }
+        ],
+        "venezuela": [
+          { "value": "Payoneer no publica condiciones específicas para Venezuela, según Vivir de Freelance.", "source": { "label": "Vivir de Freelance", "url": "https://vivirdefreelance.com/en/payoneer-en-venezuela", "date": "2026-10-22" } },
+          { "value": "La tabla oficial de la cuota anual de Payoneer incluye a Venezuela. Eso no confirma que Payoneer acepte el registro de residentes en Venezuela: sin confirmar.", "source": "payoneer-cuota-anual" },
+          { "value": "La página de la alianza de Payoneer con Airtm lista a Venezuela como país habilitado.", "source": "payoneer-airtm" }
+        ]
       },
-      "notes": []
+      "notes": [
+        { "text": "Cuota anual de Payoneer: 29,95 USD si en 12 meses seguidos recibes menos de 6.000 USD. Aplica a Venezuela desde el 23 de febrero de 2026. La calculadora no la incluye porque no depende de cada cobro.", "source": "payoneer-cuota-anual" }
+      ]
     },
     {
       "id": "zinli",
